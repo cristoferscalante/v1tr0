@@ -1,5 +1,6 @@
 "use client"
-import * as React from "react" // <-- Se agregó esta línea
+
+import * as React from "react"
 import { useState, type ReactNode, type FC, type HTMLAttributes } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -31,17 +32,27 @@ function CopyButton({ text }: { text: string }) {
 
   return (
     <button
+      type="button"
       onClick={copy}
-      className={`absolute top-3 right-3 p-2 rounded-md transition-all duration-300 z-10 bg-[#08A696]/10 hover:bg-[#08A696]/20 border border-[#08A696]/30 backdrop-blur-sm`}
+      className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-[#b8c7c6] transition-colors hover:border-[#26FFDF]/40 hover:text-[#26FFDF]"
       aria-label="Copiar código"
       title="Copiar código"
     >
-      {isCopied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className={`h-4 w-4 text-[#26FFDF]`} />}
+      {isCopied ? (
+        <>
+          <Check className="h-3.5 w-3.5 text-[#26FFDF]" />
+          <span className="text-[#26FFDF]">Copiado</span>
+        </>
+      ) : (
+        <>
+          <Copy className="h-3.5 w-3.5" />
+          <span>Copiar</span>
+        </>
+      )}
     </button>
   )
 }
 
-// Actualizamos MDXImageProps para aceptar width y height como string o number
 type MDXImageProps = {
   src?: string | Blob | undefined
   alt?: string | undefined
@@ -49,7 +60,6 @@ type MDXImageProps = {
   height?: string | number | undefined
 } & Omit<ImageProps, "src" | "alt" | "width" | "height">
 
-// Define un tipo para las props del bloque de código:
 interface CodeBlockProps extends HTMLAttributes<HTMLElement> {
   inline?: boolean
   className?: string | undefined
@@ -57,199 +67,285 @@ interface CodeBlockProps extends HTMLAttributes<HTMLElement> {
 }
 
 const CodeBlock: FC<CodeBlockProps> = ({ inline, className, children, ...props }) => {
+  const codeText = String(children ?? "").replace(/\n$/, "")
   const match = /language-(\w+)/.exec(className || "")
   const language = match ? match[1] : ""
-  
-  if (inline) {
+
+  // En react-markdown v9 `inline` ya no siempre viene definido:
+  // si no tiene clase `language-*` ni saltos de línea, es código en línea.
+  const isInline = inline === true || (!match && !codeText.includes("\n"))
+
+  if (isInline) {
     return (
-      <code className={`rounded px-1.5 py-0.5 font-mono text-sm backdrop-blur-sm transition-all duration-300 bg-[#08A696]/10 text-[#26FFDF] border border-[#08a696]/30`} {...props}>
+      <code
+        className="rounded-md border border-white/[0.09] bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.875em] text-[#26FFDF]"
+        {...props}
+      >
         {children}
       </code>
     )
   }
-  
+
+  const isPlainText = !language || language === "text" || language === "txt" || language === "plaintext"
+
   return (
-    <div className="relative group mb-6">
-      {/* Gradiente exterior igual a las cards */}
-      <div
-        className={`absolute -inset-0.5 bg-gradient-to-r from-[#08a6961e] to-[#26ffde23] rounded-2xl blur opacity-30 group-hover:opacity-60 transition-all duration-300`}
-      ></div>
-      
-      {/* Container del código con glassmorphism */}
-      <div 
-        className={`relative bg-[#02505931] backdrop-blur-sm rounded-2xl border border-[#08A696]/20 transition-all duration-300 transform scale-95 group-hover:scale-100 group-hover:border-[#08A696] group-hover:bg-[#02505950] shadow-lg group-hover:shadow-xl group-hover:shadow-[#08A696]/10 overflow-hidden`}
-      >
-        {language && (
-          <div className={`absolute top-3 left-4 text-xs px-3 py-1.5 rounded-full z-10 backdrop-blur-sm transition-all duration-300 bg-[#08A696]/10 text-[#26FFDF] border border-[#08a696]/50`}>
-            {language}
-          </div>
-        )}
-        <SyntaxHighlighter
-          language={language}
-          style={vscDarkPlus}
-          className="!mt-0 !bg-transparent !rounded-2xl"
-          showLineNumbers
-          wrapLines
-          customStyle={{
-            margin: 0,
-            padding: language ? "3rem 1rem 1rem 1rem" : "1.5rem 1rem",
-            borderRadius: "1rem",
-            fontSize: "0.875rem",
-            background: "transparent",
-          }}
-        >
-          {String(children).replace(/\n$/, "")}
-        </SyntaxHighlighter>
-        <CopyButton text={String(children)} />
+    <div className="my-7 overflow-hidden rounded-xl border border-white/[0.09] bg-[#101315] shadow-lg shadow-black/25">
+      <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#839695]">
+          {isPlainText ? "Esquema" : language}
+        </span>
+        <CopyButton text={codeText} />
       </div>
+
+      {isPlainText ? (
+        <pre className="m-0 overflow-x-auto p-4 sm:p-5 font-mono text-[13px] leading-[1.7] text-[#d6e2e1]">
+          <code>{codeText}</code>
+        </pre>
+      ) : (
+        <div className="overflow-x-auto">
+          <SyntaxHighlighter
+            language={language}
+            style={vscDarkPlus}
+            className="!m-0 !bg-transparent"
+            showLineNumbers
+            customStyle={{
+              margin: 0,
+              padding: "1.15rem 1rem",
+              fontSize: "0.85rem",
+              lineHeight: "1.65",
+              background: "transparent",
+            }}
+          >
+            {codeText}
+          </SyntaxHighlighter>
+        </div>
+      )}
     </div>
   )
 }
 
+/** Extrae texto plano recursivamente para generar IDs estables en encabezados. */
+function extractText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node)
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractText).join("")
+  }
+  if (React.isValidElement<{ children?: ReactNode }>(node)) {
+    return extractText(node.props.children)
+  }
+  return ""
+}
+
 export function MDXContent({ content }: MDXContentProps) {
-  
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeRaw, rehypeSlug]}
-      components={{
-        h1: ({ children, ...props }) => {
-          const text = React.Children.toArray(children).join("")
-          const id = slugify(text)
+    <div className="blog-article-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw, rehypeSlug]}
+        components={{
+          h1: ({ children, ...props }) => {
+            const id = slugify(extractText(children))
+            return (
+              <h1
+                id={id}
+                data-section="1"
+                className="mt-12 mb-5 text-3xl font-bold tracking-tight text-[#f2f7f6] scroll-mt-28"
+                {...props}
+              >
+                {children}
+              </h1>
+            )
+          },
+          h2: ({ children, ...props }) => {
+            const id = slugify(extractText(children))
+            return (
+              <h2
+                id={id}
+                data-section="2"
+                className="mt-14 mb-5 border-b border-white/[0.08] pb-3 text-2xl sm:text-[1.65rem] font-bold tracking-tight text-[#f2f7f6] scroll-mt-28 leading-snug"
+                {...props}
+              >
+                {children}
+              </h2>
+            )
+          },
+          h3: ({ children, ...props }) => {
+            const id = slugify(extractText(children))
+            return (
+              <h3
+                id={id}
+                data-section="3"
+                className="mt-9 mb-3.5 text-xl font-semibold tracking-tight text-[#e6f0ef] scroll-mt-28 leading-snug"
+                {...props}
+              >
+                {children}
+              </h3>
+            )
+          },
+          h4: ({ children, ...props }) => {
+            const id = slugify(extractText(children))
+            return (
+              <h4
+                id={id}
+                data-section="4"
+                className="mt-7 mb-2.5 text-lg font-semibold text-[#dce8e7] scroll-mt-28"
+                {...props}
+              >
+                {children}
+              </h4>
+            )
+          },
+          p: ({ children, ...props }) => {
+            const childrenArray = React.Children.toArray(children)
+            const hasOnlyImage =
+              childrenArray.length === 1 &&
+              React.isValidElement(childrenArray[0]) &&
+              childrenArray[0].type === "img"
 
-          return (
-            <h1
-              id={id}
-              data-section="1"
-              className={`mt-10 mb-6 text-3xl font-bold scroll-mt-20 text-[#26FFDF]`}
-              {...props}
-            >
-              {children}
-            </h1>
-          )
-        },
-        h2: ({ children, ...props }) => {
-          const text = React.Children.toArray(children).join("")
-          const id = slugify(text)
+            if (hasOnlyImage && React.isValidElement(childrenArray[0])) {
+              const imgElement = childrenArray[0] as React.ReactElement<MDXImageProps>
+              const { src, alt } = imgElement.props
+              const srcString =
+                src instanceof Blob
+                  ? URL.createObjectURL(src)
+                  : src || "/imagenes/icons/svg/placeholder.svg"
 
-          return (
-            <h2
-              id={id}
-              data-section="2"
-              className={`mt-8 mb-4 text-2xl font-bold scroll-mt-20 pb-2 text-[#26FFDF] border-b border-[#08A696]/20`}
-              {...props}
-            >
-              {children}
-            </h2>
-          )
-        },
-        h3: ({ children, ...props }) => {
-          const text = React.Children.toArray(children).join("")
-          const id = slugify(text)
-
-          return (
-            <h3 id={id} data-section="3" className={`mt-6 mb-4 text-xl font-bold scroll-mt-20 text-[#26FFDF]`} {...props}>
-              {children}
-            </h3>
-          )
-        },
-        h4: ({ children, ...props }) => {
-          const text = React.Children.toArray(children).join("")
-          const id = slugify(text)
-
-          return (
-            <h4 id={id} data-section="4" className={`mt-6 mb-4 text-lg font-bold scroll-mt-20 text-[#26FFDF]`} {...props}>
-              {children}
-            </h4>
-          )
-        },
-        p: ({ children, ...props }) => {
-          // Verifica si el párrafo contiene únicamente una imagen
-          const childrenArray = React.Children.toArray(children)
-          const hasOnlyImage =
-            childrenArray.length === 1 && React.isValidElement(childrenArray[0]) && childrenArray[0].type === "img"
-
-          if (hasOnlyImage && React.isValidElement(childrenArray[0])) {
-            const imgElement = childrenArray[0] as React.ReactElement<MDXImageProps>
-            const { src, alt } = imgElement.props
-            // Convertir src a string si es un Blob
-            const srcString = src instanceof Blob ? URL.createObjectURL(src) : (src || "/imagenes/icons/svg/placeholder.svg")
+              return (
+                <figure className="my-8">
+                  <div className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#0c0f10] shadow-lg shadow-black/25">
+                    <Image
+                      src={srcString}
+                      alt={alt || ""}
+                      width={1200}
+                      height={630}
+                      className="w-full h-auto"
+                    />
+                  </div>
+                  {alt && (
+                    <figcaption className="mt-2.5 text-center text-xs leading-relaxed text-[#839695]">
+                      {alt}
+                    </figcaption>
+                  )}
+                </figure>
+              )
+            }
 
             return (
-              <figure className="my-8 relative group">
-                {/* Gradiente exterior para la imagen */}
-                <div
-                  className={`absolute -inset-0.5 bg-gradient-to-r from-[#08a6961e] to-[#26ffde23] rounded-2xl blur opacity-30 group-hover:opacity-60 transition-all duration-300`}
-                ></div>
-                
-                <div className="relative overflow-hidden rounded-2xl shadow-lg group-hover:shadow-xl group-hover:shadow-[#08A696]/10 transition-all duration-300 transform scale-95 group-hover:scale-100">
-                  <Image
-                    src={srcString}
-                    alt={alt || ""}
-                    width={1200}
-                    height={630}
-                    className="w-full h-auto transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                {alt && <figcaption className={`mt-2 text-center text-sm text-[#a0a0a0]`}>{alt}</figcaption>}
-              </figure>
+              <p className="mb-6 text-[1.0625rem] leading-[1.82] text-[#c5d1d0]" {...props}>
+                {children}
+              </p>
             )
-          }
-
-          return (
-            <p className={`mb-6 leading-relaxed text-[#a0a0a0]`} {...props}>
+          },
+          strong: ({ children, ...props }) => (
+            <strong className="font-semibold text-[#f2f7f6]" {...props}>
               {children}
-            </p>
-          )
-        },
-        a: ({ href, ...props }) => {
-          // Filtrar props undefined para evitar errores de tipo
-          const filteredProps = Object.fromEntries(
-            Object.entries(props).filter(([, value]) => value !== undefined)
-          )
-          return (
-            <Link
-              href={href || "#"}
-              className={`font-medium transition-all duration-300 hover:underline decoration-2 underline-offset-2 text-[#26FFDF] hover:text-[#08A696]`}
-              {...filteredProps}
+            </strong>
+          ),
+          em: ({ children, ...props }) => (
+            <em className="italic text-[#dce7e6]" {...props}>
+              {children}
+            </em>
+          ),
+          a: ({ href, ...props }) => {
+            const filteredProps = Object.fromEntries(
+              Object.entries(props).filter(([, value]) => value !== undefined),
+            )
+            const isExternal = href?.startsWith("http")
+            return (
+              <Link
+                href={href || "#"}
+                {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="font-medium text-[#26FFDF] underline decoration-[#26FFDF]/35 underline-offset-4 transition-colors duration-200 hover:text-[#66ffea] hover:decoration-[#26FFDF]"
+                {...filteredProps}
+              />
+            )
+          },
+          ul: ({ ...props }) => (
+            <ul
+              className="my-6 ml-5 list-disc space-y-2.5 text-[1.0625rem] leading-[1.78] text-[#c5d1d0] marker:text-[#26FFDF]/70"
+              {...props}
             />
-          )
-        },
-        ul: ({ ...props }) => <ul className={`mb-6 ml-6 list-disc space-y-2 text-[#a0a0a0]`} {...props} />,
-        ol: ({ ...props }) => <ol className={`mb-6 ml-6 list-decimal space-y-2 text-[#a0a0a0]`} {...props} />,
-        li: ({ ...props }) => <li className="mb-1" {...props} />,
-        blockquote: ({ ...props }) => (
-          <blockquote
-            className={`mb-6 pl-6 py-4 pr-4 italic relative rounded-r-2xl backdrop-blur-sm transition-all duration-300 border-l-4 border-[#08A696] bg-[#08A696]/10 text-[#a0a0a0]`}
-            {...props}
-          />
-        ),
-        hr: () => <hr className="my-10 border-custom-2/30" />,
-        img: ({ src, alt, ...props }: MDXImageProps) => {
-          // Convertir width y height a números, usando valores por defecto si no se proveen
-          const numericWidth = props.width ? Number(props.width) : 1200
-          const numericHeight = props.height ? Number(props.height) : 630
-          // Convertir src a string si es un Blob
-          const srcString = src instanceof Blob ? URL.createObjectURL(src) : (src || "/imagenes/icons/svg/placeholder.svg")
-          // Filtrar props undefined
-          const filteredProps = Object.fromEntries(
-            Object.entries(props).filter(([, value]) => value !== undefined)
-          )
-          return (
-            <Image
-              {...filteredProps}
-              src={srcString}
-              alt={alt || ""}
-              width={numericWidth}
-              height={numericHeight}
-              className="w-full h-auto rounded-lg shadow-lg my-4"
+          ),
+          ol: ({ ...props }) => (
+            <ol
+              className="my-6 ml-5 list-decimal space-y-2.5 text-[1.0625rem] leading-[1.78] text-[#c5d1d0] marker:font-mono marker:text-sm marker:text-[#26FFDF]/80"
+              {...props}
             />
-          )
-        },
-        code: CodeBlock,
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+          ),
+          li: ({ ...props }) => <li className="pl-1.5" {...props} />,
+          blockquote: ({ ...props }) => (
+            <blockquote
+              className="my-7 rounded-r-xl border-l-2 border-[#26FFDF] bg-white/[0.03] py-4 pl-5 pr-5 text-[1.02rem] leading-relaxed text-[#d4dfde] italic [&>p:last-child]:mb-0"
+              {...props}
+            />
+          ),
+          hr: () => (
+            <hr className="my-12 h-px border-0 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          ),
+          table: ({ children, ...props }) => (
+            <div className="my-8 w-full overflow-x-auto rounded-xl border border-white/[0.09] bg-[#131618]/90 shadow-lg shadow-black/20 scrollbar-thin">
+              <table className="w-full min-w-[600px] border-collapse text-left text-sm" {...props}>
+                {children}
+              </table>
+            </div>
+          ),
+          thead: ({ children, ...props }) => (
+            <thead className="border-b border-white/[0.09] bg-white/[0.04]" {...props}>
+              {children}
+            </thead>
+          ),
+          tbody: ({ children, ...props }) => (
+            <tbody className="divide-y divide-white/[0.06]" {...props}>
+              {children}
+            </tbody>
+          ),
+          tr: ({ children, ...props }) => (
+            <tr className="transition-colors hover:bg-white/[0.025]" {...props}>
+              {children}
+            </tr>
+          ),
+          th: ({ children, ...props }) => (
+            <th
+              className="px-4 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#e8f1f0]"
+              {...props}
+            >
+              {children}
+            </th>
+          ),
+          td: ({ children, ...props }) => (
+            <td className="px-4 py-3.5 align-top leading-relaxed text-[#c5d1d0]" {...props}>
+              {children}
+            </td>
+          ),
+          img: ({ src, alt, ...props }: MDXImageProps) => {
+            const numericWidth = props.width ? Number(props.width) : 1200
+            const numericHeight = props.height ? Number(props.height) : 630
+            const srcString =
+              src instanceof Blob
+                ? URL.createObjectURL(src)
+                : src || "/imagenes/icons/svg/placeholder.svg"
+            const filteredProps = Object.fromEntries(
+              Object.entries(props).filter(([, value]) => value !== undefined),
+            )
+            return (
+              <Image
+                {...filteredProps}
+                src={srcString}
+                alt={alt || ""}
+                width={numericWidth}
+                height={numericHeight}
+                className="my-6 w-full h-auto rounded-xl border border-white/[0.09] shadow-lg shadow-black/25"
+              />
+            )
+          },
+          pre: ({ children }) => <>{children}</>,
+          code: CodeBlock,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   )
 }

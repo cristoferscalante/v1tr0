@@ -1,8 +1,8 @@
 "use client"
 
-import React, { useState, useEffect, useTransition, type ReactNode } from "react"
-import { FileText, ChevronDown } from "lucide-react"
-import { slugify, findElementByIdOrText, logAllHeadings } from "@/lib/utils"
+import React, { useState, useEffect, useMemo, useTransition, type ReactNode } from "react"
+import { List, ChevronDown, ArrowUp } from "lucide-react"
+import { slugify, findElementByIdOrText } from "@/lib/utils"
 
 interface TableOfContentsProps {
   headings: {
@@ -15,154 +15,172 @@ interface TableOfContentsProps {
 
 export default function TableOfContents({ headings, children }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>("")
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [, startTransition] = useTransition()
 
-  // Función para inicializar los IDs de encabezados
-  const initializeHeadingIds = React.useCallback(() => {
-    if (typeof document === "undefined") { return }
+  // Solo mostramos h2 y h3 para mantener el índice limpio y escaneable
+  const visibleHeadings = useMemo(
+    () => headings.filter((h) => h.level >= 2 && h.level <= 3),
+    [headings],
+  )
 
-    // Recorrer todos los encabezados del documento
-    const documentHeadings = document.querySelectorAll("h1, h2, h3, h4, h5, h6")
+  const minLevel = useMemo(
+    () => (visibleHeadings.length > 0 ? Math.min(...visibleHeadings.map((h) => h.level)) : 2),
+    [visibleHeadings],
+  )
 
-    documentHeadings.forEach((heading) => {
-      const headingText = heading.textContent?.trim() || ""
-      if (!heading.id) {
-        // Si el encabezado no tiene ID, asignarle uno basado en su texto
-        heading.id = slugify(headingText)
-      }
-    })
-
-    // Log para depuración en desarrollo
-    if (process.env.NODE_ENV === "development") {
-      logAllHeadings()
+  useEffect(() => {
+    if (typeof document === "undefined" || visibleHeadings.length === 0) {
+      return
     }
-  }, [])
 
-  // Efecto para inicializar IDs
-  useEffect(() => {
-    // Retrasar la inicialización para dar tiempo a que el DOM se renderice
-    const initTimeout = setTimeout(() => {
-      initializeHeadingIds()
-    }, 500)
+    let observer: IntersectionObserver | null = null
 
-    return () => clearTimeout(initTimeout)
-  }, [initializeHeadingIds])
-
-  // Efecto para configurar el observador de intersección
-  useEffect(() => {
-    // Retrasar la configuración del observador
-    const observerTimeout = setTimeout(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              startTransition(() => {
-                setActiveId(entry.target.id)
-              })
-            }
-          })
-        },
-        { rootMargin: "0% 0% -80% 0%" },
-      )
-
-      // Observar los encabezados
-      headings.forEach(({ text, id }) => {
-        const slugId = id || slugify(text)
-        const element = document.getElementById(slugId)
-
-        if (element) {
-          observer.observe(element)
+    const setupTimeout = setTimeout(() => {
+      const documentHeadings = document.querySelectorAll("article h2, article h3")
+      documentHeadings.forEach((heading) => {
+        const headingText = heading.textContent?.trim() || ""
+        if (!heading.id && headingText) {
+          heading.id = slugify(headingText)
         }
       })
 
-      return () => observer.disconnect()
-    }, 800)
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting)
+          if (visible?.target?.id) {
+            startTransition(() => {
+              setActiveId(visible.target.id)
+            })
+          }
+        },
+        { rootMargin: "-100px 0px -70% 0px", threshold: 0 },
+      )
 
-    return () => clearTimeout(observerTimeout)
-  }, [headings])
+      visibleHeadings.forEach(({ text, id }) => {
+        const slugId = id || slugify(text)
+        const element = document.getElementById(slugId)
+        if (element) {
+          observer?.observe(element)
+        }
+      })
+    }, 300)
 
-  // Si no hay encabezados, no mostramos nada
-  if (!headings || headings.length === 0) {
+    return () => {
+      clearTimeout(setupTimeout)
+      observer?.disconnect()
+    }
+  }, [visibleHeadings])
+
+  if (!visibleHeadings || visibleHeadings.length === 0) {
     return null
   }
 
+  const handleNavigate = (e: React.MouseEvent<HTMLAnchorElement>, slugId: string, text: string) => {
+    e.preventDefault()
+    const targetElement = findElementByIdOrText(slugId, text)
+
+    if (targetElement) {
+      if (!targetElement.id) {
+        targetElement.id = slugId
+      }
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+      window.history.pushState(null, "", `#${targetElement.id}`)
+      setActiveId(targetElement.id)
+      setMobileOpen(false)
+    }
+  }
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
+  const renderList = () => (
+    <ul className="space-y-1 border-l border-white/[0.08]">
+      {visibleHeadings.map(({ level, text, id }) => {
+        const slugId = id || slugify(text)
+        const isActive = activeId === slugId
+        const isSubHeading = level > minLevel
+
+        return (
+          <li key={slugId}>
+            <a
+              href={`#${slugId}`}
+              onClick={(e) => handleNavigate(e, slugId, text)}
+              className={`group relative -ml-px block border-l-2 py-1.5 pr-2 leading-snug transition-colors duration-200 ${
+                isSubHeading ? "pl-6 text-[12.5px]" : "pl-3.5 text-[13.5px]"
+              } ${
+                isActive
+                  ? "border-[#26FFDF] font-medium text-[#26FFDF]"
+                  : "border-transparent text-[#8fa1a0] hover:border-white/25 hover:text-[#e5eeed]"
+              }`}
+            >
+              {text}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   return (
-    <div className="relative group">
-      {/* Gradiente exterior igual a BlogCard */}
-      <div
-        className={`absolute -inset-0.5 bg-gradient-to-r from-[#08a6961e] to-[#26ffde23] rounded-2xl blur opacity-30 group-hover:opacity-60 transition-all duration-300`}
-      ></div>
-      
-      {/* Container principal con glassmorphism */}
-      <div 
-        className={`relative bg-[#02505931] backdrop-blur-sm rounded-2xl border border-[#08A696]/20 transition-all duration-300 transform scale-95 group-hover:scale-100 group-hover:border-[#08A696] group-hover:bg-[#02505950] shadow-lg group-hover:shadow-xl group-hover:shadow-[#08A696]/10 overflow-hidden`}
-      >
+    <div className="w-full">
+      {/* Móvil y tablet (< lg): acordeón compacto colapsado por defecto */}
+      <div className="lg:hidden rounded-xl border border-white/[0.09] bg-[#141718]/90 backdrop-blur-sm overflow-hidden">
         <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className={`flex items-center justify-between w-full p-4 font-medium transition-all duration-300 text-[#26FFDF] hover:text-[#26FFDF] bg-[#08A696]/10 hover:bg-[#08A696]/20`}
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors hover:bg-white/[0.03]"
         >
-          <div className="flex items-center">
-            <FileText className={`w-4 h-4 mr-2 text-[#26FFDF]`} />
-            <h3 className="font-bold">Contenido</h3>
-          </div>
-          <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isCollapsed ? "rotate-180" : ""}`} />
+          <span className="flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#e5eeed]">
+            <List className="h-4 w-4 text-[#26FFDF]" aria-hidden="true" />
+            En este artículo
+            <span className="text-[#7c8e8d] font-normal">({visibleHeadings.length})</span>
+          </span>
+          <ChevronDown
+            className={`h-4 w-4 text-[#8fa1a0] transition-transform duration-200 ${mobileOpen ? "rotate-180 text-[#26FFDF]" : ""}`}
+            aria-hidden="true"
+          />
         </button>
 
-        <div
-          className={`transition-all duration-300 ease-in-out toc-scroll ${isCollapsed ? "max-h-0 overflow-hidden" : "max-h-[500px] overflow-y-auto"}`}
-        >
-          <nav className="p-4">
-            <ul className="space-y-2 text-sm">
-              {headings.map(({ level, text, id }) => {
-                const slugId = id || slugify(text)
-
-                return (
-                  <li
-                    key={slugId}
-                    style={{ paddingLeft: `${(level - 1) * 12}px` }}
-                    className="transition-all duration-300"
-                  >
-                    <a
-                      href={`#${slugId}`}
-                      className={`block py-1 border-l-2 pl-3 transition-all duration-300 rounded-md ${
-                        activeId === slugId
-                          ? `border-[#26FFDF] text-[#26FFDF] font-medium bg-[#08A696]/10`
-                          : `border-transparent text-[#a0a0a0] hover:text-[#26FFDF] hover:border-[#08A696]/50 hover:bg-[#08A696]/5`
-                      }`}
-                      onClick={(e) => {
-                        e.preventDefault()
-
-                        // Búsqueda inteligente de elementos
-                        const targetElement = findElementByIdOrText(slugId, text)
-
-                        if (targetElement) {
-                          targetElement.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          })
-
-                          // Asegurar que el elemento tenga ID
-                          if (!targetElement.id) {
-                            targetElement.id = slugId
-                          }
-
-                          // Actualizar URL y estado activo
-                          window.history.pushState(null, "", `#${targetElement.id}`)
-                          setActiveId(targetElement.id)
-                        } else if (process.env.NODE_ENV === "development") {
-                          console.error(`No se pudo encontrar ningún elemento para "${text}"`)
-                        }
-                      }}
-                    >
-                      {text}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+        {mobileOpen && (
+          <nav aria-label="Tabla de contenido" className="border-t border-white/[0.07] px-4 py-3.5">
+            {renderList()}
+            {children}
           </nav>
-          {React.Children.map(children, (child) => child)}
+        )}
+      </div>
+
+      {/* Escritorio (>= lg): rail editorial limpio, fijo al hacer scroll */}
+      <div className="hidden lg:block rounded-xl border border-white/[0.08] bg-[#141718]/70 backdrop-blur-sm p-5">
+        <div className="mb-3.5 flex items-center gap-2">
+          <List className="h-3.5 w-3.5 text-[#26FFDF]" aria-hidden="true" />
+          <h2 className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9fb1b0]">
+            En este artículo
+          </h2>
+        </div>
+
+        <nav
+          aria-label="Tabla de contenido"
+          className="max-h-[calc(100vh-14rem)] overflow-y-auto pr-1 scrollbar-thin"
+        >
+          {renderList()}
+          {children}
+        </nav>
+
+        <div className="mt-4 border-t border-white/[0.07] pt-3">
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 text-xs text-[#7c8e8d] transition-colors hover:text-[#26FFDF]"
+          >
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            Volver arriba
+          </button>
         </div>
       </div>
     </div>
