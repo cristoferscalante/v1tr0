@@ -51,6 +51,7 @@ const serviciosLinks = [
 const empresaLinks = [
   { href: "/about", label: "Nosotros" },
   { href: "/portfolio", label: "Portafolio" },
+  { href: "/laboratorio", label: "Laboratorio" },
   { href: "/blog", label: "Blog" },
   { href: "/servicios", label: "Todos los servicios" },
 ]

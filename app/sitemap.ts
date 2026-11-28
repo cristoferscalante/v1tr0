@@ -33,6 +33,7 @@ const staticRoutes: Array<{
   { path: "/tienda/hardware-v1tr0-pro", priority: 0.8, changeFrequency: "monthly" },
   { path: "/tienda/sistemas-comunicacion-iot", priority: 0.8, changeFrequency: "monthly" },
   { path: "/portfolio", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/laboratorio", priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "daily", useLatestPost: true },
   { path: "/about", priority: 0.6, changeFrequency: "yearly" },
   { path: "/terminos", priority: 0.2, changeFrequency: "yearly" },
