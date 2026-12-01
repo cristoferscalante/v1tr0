@@ -10,7 +10,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Qué debe incluir un contrato de desarrollo de software | contrato desarrollo de software | comercial → que-debe-incluir-un-contrato-de-desarrollo-de-software (2026-11-26)
 - [x] Cuánto tarda desarrollar una aplicación web empresarial | cuánto tarda desarrollar una aplicación | informativa → cuanto-tarda-desarrollar-una-aplicacion-web-empresarial (2026-11-28)
 - [x] Propiedad del código fuente: qué exigir al contratar un desarrollo | propiedad del código fuente | comercial → propiedad-codigo-fuente-contratar-desarrollo (2026-11-22)
-- [ ] Mantenimiento de software: cuánto cuesta y qué incluye | mantenimiento de software costo | comercial
+- [x] Mantenimiento de software empresarial: qué incluye y cómo organizarlo | mantenimiento de software | comercial → mantenimiento-de-software-empresarial-que-incluye (2026-12-01)
 - [ ] Cómo escribir los requisitos de un software sin ser programador | requisitos de software | informativa
 - [ ] MVP: cómo validar una idea de software sin gastar de más | qué es un MVP | informativa
 - [ ] Sistema de inventarios a medida para empresas medianas | sistema de inventarios a medida | comercial
@@ -22,7 +22,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Cuánto cuesta una tienda virtual en Colombia | cuánto cuesta una tienda virtual | comercial → cuanto-cuesta-una-tienda-virtual-en-colombia (2026-11-28)
 - [ ] Catálogo con pedidos por WhatsApp o tienda con pasarela | catálogo WhatsApp vs tienda online | comparativa
 - [x] Cómo cobrar con PSE y Nequi en tu página web | cobrar con PSE en página web | informativa → como-cobrar-con-pse-y-nequi-en-tu-pagina-web (2026-11-23)
-- [ ] Envíos para tiendas virtuales en Colombia: opciones y costos | envíos tienda virtual Colombia | informativa
+- [x] Envíos para tiendas virtuales en Colombia: operadores e integración | envíos tienda virtual Colombia | informativa → envios-para-tiendas-virtuales-en-colombia-operadores-integracion (2026-12-01)
 - [ ] WooCommerce o desarrollo propio para vender en línea | WooCommerce o tienda a medida | comparativa
 - [ ] Qué necesita legalmente una tienda virtual en Colombia | requisitos tienda virtual Colombia | informativa
 
@@ -31,17 +31,17 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Landing page: qué es y cuándo la necesita tu negocio | qué es una landing page | informativa → landing-page-que-es-y-cuando-la-necesita-tu-negocio (2026-11-28)
 - [x] SEO local: cómo aparecer en Google en tu ciudad | SEO local Colombia | informativa → seo-local-colombia-como-aparecer-en-google-en-tu-ciudad (2026-11-26)
 - [x] Google Business Profile: guía para negocios del Huila | Google Business Profile | informativa → google-business-profile-guia-negocios-del-huila (2026-11-24)
-- [ ] Correo corporativo con tu dominio: opciones y costos | correo corporativo | comercial
+- [x] Correo corporativo con tu dominio: opciones y cómo configurarlo | correo corporativo | comercial → correo-corporativo-con-tu-dominio-opciones-como-configurarlo (2026-12-01)
 - [ ] Por qué tu página web carga lento y cómo arreglarlo | página web lenta | informativa
 - [ ] Qué páginas debe tener el sitio web de una empresa | estructura sitio web empresa | informativa
 - [ ] Hosting en Colombia: compartido, VPS o nube | hosting para empresas | comparativa
 
 ## Hardware, IoT y LoRa
 - [x] Qué es LoRaWAN y para qué sirve en el campo colombiano | qué es LoRaWAN | informativa → que-es-lorawan-para-que-sirve-campo-colombiano (2026-11-22)
-- [ ] Monitoreo de cultivos con sensores: cómo empezar | sensores para cultivos | informativa
+- [x] Monitoreo de cultivos con sensores: cómo empezar | sensores para cultivos | informativa → monitoreo-de-cultivos-con-sensores-como-empezar (2026-12-01)
 - [x] IoT para fincas cafeteras: humedad, temperatura y alertas | IoT café | informativa → iot-para-fincas-cafeteras-humedad-temperatura-alertas (2026-11-24)
 - [ ] Trazabilidad de productos agrícolas con tecnología | trazabilidad agrícola | informativa
-- [ ] Cuánto cuesta un sistema IoT para una empresa pequeña | costo sistema IoT | comercial
+- [ ] Arquitectura de un sistema IoT para una empresa: sensores y red | sistema IoT empresarial | comercial
 - [ ] Monitoreo de cadena de frío con sensores inalámbricos | monitoreo cadena de frío | informativa
 
 ## Automatización e IA para empresas
