@@ -11,7 +11,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Cuánto tarda desarrollar una aplicación web empresarial | cuánto tarda desarrollar una aplicación | informativa → cuanto-tarda-desarrollar-una-aplicacion-web-empresarial (2026-11-28)
 - [x] Propiedad del código fuente: qué exigir al contratar un desarrollo | propiedad del código fuente | comercial → propiedad-codigo-fuente-contratar-desarrollo (2026-11-22)
 - [x] Mantenimiento de software empresarial: qué incluye y cómo organizarlo | mantenimiento de software | comercial → mantenimiento-de-software-empresarial-que-incluye (2026-12-01)
-- [ ] Cómo escribir los requisitos de un software sin ser programador | requisitos de software | informativa
+- [x] Cómo escribir los requisitos de un software sin ser programador | requisitos de software | informativa → como-escribir-los-requisitos-de-un-software-sin-ser-programador (2026-12-02)
 - [ ] MVP: cómo validar una idea de software sin gastar de más | qué es un MVP | informativa
 - [ ] Sistema de inventarios a medida para empresas medianas | sistema de inventarios a medida | comercial
 - [x] Cómo elegir una empresa de desarrollo de software en Colombia | empresa de desarrollo de software Colombia | comercial → como-elegir-empresa-desarrollo-de-software-colombia (2026-11-24)
@@ -23,7 +23,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [ ] Catálogo con pedidos por WhatsApp o tienda con pasarela | catálogo WhatsApp vs tienda online | comparativa
 - [x] Cómo cobrar con PSE y Nequi en tu página web | cobrar con PSE en página web | informativa → como-cobrar-con-pse-y-nequi-en-tu-pagina-web (2026-11-23)
 - [x] Envíos para tiendas virtuales en Colombia: operadores e integración | envíos tienda virtual Colombia | informativa → envios-para-tiendas-virtuales-en-colombia-operadores-integracion (2026-12-01)
-- [ ] WooCommerce o desarrollo propio para vender en línea | WooCommerce o tienda a medida | comparativa
+- [x] WooCommerce o desarrollo propio para vender en línea | WooCommerce o tienda a medida | comparativa → woocommerce-o-desarrollo-propio-para-vender-en-linea (2026-12-02)
 - [ ] Qué necesita legalmente una tienda virtual en Colombia | requisitos tienda virtual Colombia | informativa
 
 ## Páginas web y landing pages
@@ -32,7 +32,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] SEO local: cómo aparecer en Google en tu ciudad | SEO local Colombia | informativa → seo-local-colombia-como-aparecer-en-google-en-tu-ciudad (2026-11-26)
 - [x] Google Business Profile: guía para negocios del Huila | Google Business Profile | informativa → google-business-profile-guia-negocios-del-huila (2026-11-24)
 - [x] Correo corporativo con tu dominio: opciones y cómo configurarlo | correo corporativo | comercial → correo-corporativo-con-tu-dominio-opciones-como-configurarlo (2026-12-01)
-- [ ] Por qué tu página web carga lento y cómo arreglarlo | página web lenta | informativa
+- [x] Por qué tu página web carga lento y cómo arreglarlo | página web lenta | informativa → por-que-tu-pagina-web-carga-lento-y-como-arreglarlo (2026-12-02)
 - [ ] Qué páginas debe tener el sitio web de una empresa | estructura sitio web empresa | informativa
 - [ ] Hosting en Colombia: compartido, VPS o nube | hosting para empresas | comparativa
 
@@ -47,7 +47,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 ## Automatización e IA para empresas
 - [x] Automatizar procesos con n8n: ejemplos para pymes | automatización n8n | informativa → automatizar-procesos-con-n8n-ejemplos-para-pymes (2026-11-26)
 - [ ] Chatbot para empresa: cuándo sirve y cuándo no | chatbot para empresas | informativa
-- [ ] Cómo integrar tus sistemas: facturación, inventario y ventas | integración de sistemas | informativa
+- [x] Cómo integrar tus sistemas: facturación, inventario y ventas | integración de sistemas | informativa → como-integrar-tus-sistemas-facturacion-inventario-y-ventas (2026-12-02)
 - [x] Inteligencia artificial en pymes colombianas: usos reales | IA para pymes | informativa → inteligencia-artificial-pymes-colombianas-usos-reales (2026-11-23)
 - [ ] Automatizar cotizaciones y seguimiento de clientes | automatizar cotizaciones | informativa
 - [ ] Dashboards de gestión: qué medir en tu empresa | dashboard empresarial | informativa
