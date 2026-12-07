@@ -13,7 +13,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Mantenimiento de software empresarial: qué incluye y cómo organizarlo | mantenimiento de software | comercial → mantenimiento-de-software-empresarial-que-incluye (2026-12-01)
 - [x] Cómo escribir los requisitos de un software sin ser programador | requisitos de software | informativa → como-escribir-los-requisitos-de-un-software-sin-ser-programador (2026-12-02)
 - [x] MVP: cómo validar una idea de software sin gastar de más | qué es un MVP | informativa → que-es-un-mvp-como-validar-una-idea-de-software (2026-12-04)
-- [ ] Sistema de inventarios a medida para empresas medianas | sistema de inventarios a medida | comercial
+- [x] Sistema de inventarios a medida para empresas medianas | sistema de inventarios a medida | comercial → sistema-de-inventarios-a-medida-para-empresas-medianas (2026-12-07)
 - [x] Cómo elegir una empresa de desarrollo de software en Colombia | empresa de desarrollo de software Colombia | comercial → como-elegir-empresa-desarrollo-de-software-colombia (2026-11-24)
 
 ## Comercio electrónico en Colombia
@@ -41,7 +41,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Monitoreo de cultivos con sensores: cómo empezar | sensores para cultivos | informativa → monitoreo-de-cultivos-con-sensores-como-empezar (2026-12-01)
 - [x] IoT para fincas cafeteras: humedad, temperatura y alertas | IoT café | informativa → iot-para-fincas-cafeteras-humedad-temperatura-alertas (2026-11-24)
 - [x] Trazabilidad de productos agrícolas con tecnología | trazabilidad agrícola | informativa → trazabilidad-de-productos-agricolas-con-tecnologia (2026-12-03)
-- [ ] Arquitectura de un sistema IoT para una empresa: sensores y red | sistema IoT empresarial | comercial
+- [x] Arquitectura de un sistema IoT para una empresa: sensores y red | sistema IoT empresarial | comercial → arquitectura-de-un-sistema-iot-empresarial-sensores-y-red (2026-12-07)
 - [x] Monitoreo de cadena de frío con sensores inalámbricos | monitoreo cadena de frío | informativa → monitoreo-de-cadena-de-frio-con-sensores-inalambricos (2026-12-04)
 
 ## Automatización e IA para empresas
@@ -50,12 +50,12 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Cómo integrar tus sistemas: facturación, inventario y ventas | integración de sistemas | informativa → como-integrar-tus-sistemas-facturacion-inventario-y-ventas (2026-12-02)
 - [x] Inteligencia artificial en pymes colombianas: usos reales | IA para pymes | informativa → inteligencia-artificial-pymes-colombianas-usos-reales (2026-11-23)
 - [x] Automatizar cotizaciones y seguimiento de clientes | automatizar cotizaciones | informativa → automatizar-cotizaciones-y-seguimiento-de-clientes (2026-12-04)
-- [ ] Dashboards de gestión: qué medir en tu empresa | dashboard empresarial | informativa
+- [x] Dashboards de gestión: qué medir en tu empresa | dashboard empresarial | informativa → dashboards-de-gestion-que-medir-en-tu-empresa (2026-12-07)
 
 ## Transformación digital por sector y ciudad
 - [x] Empresas de software en Pitalito: qué ofrecen y cómo elegir | empresa de software Pitalito | comercial-local → empresas-de-software-en-pitalito-como-elegir (2026-11-24)
 - [x] Transformación digital para empresas del Huila | transformación digital Huila | informativa → transformacion-digital-empresas-del-huila (2026-11-23)
-- [ ] Digitalizar una cooperativa: por dónde empezar | digitalizar cooperativa | informativa
+- [x] Digitalizar una cooperativa: por dónde empezar | digitalizar cooperativa | informativa → digitalizar-una-cooperativa-por-donde-empezar (2026-12-07)
 - [x] Software para distribuidoras: pedidos, rutas e inventario | software para distribuidoras | comercial → software-para-distribuidoras-pedidos-rutas-e-inventario (2026-11-28)
 - [ ] Software para constructoras pequeñas: obras y materiales | software para constructoras | comercial
 - [x] Tecnología para empresas de turismo en el sur del Huila | tecnología turismo Huila | informativa → tecnologia-para-empresas-de-turismo-en-el-sur-del-huila (2026-12-03)
