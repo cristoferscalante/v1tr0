@@ -20,7 +20,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Cómo crear una tienda virtual con Wompi paso a paso | tienda virtual Wompi | informativa → como-crear-tienda-virtual-wompi-paso-a-paso (2026-11-22)
 - [x] Wompi, PayU o Mercado Pago: qué pasarela conviene en Colombia | pasarela de pagos Colombia | comparativa → wompi-payu-o-mercado-pago-que-pasarela-conviene-colombia (2026-11-26)
 - [x] Cuánto cuesta una tienda virtual en Colombia | cuánto cuesta una tienda virtual | comercial → cuanto-cuesta-una-tienda-virtual-en-colombia (2026-11-28)
-- [ ] Catálogo con pedidos por WhatsApp o tienda con pasarela | catálogo WhatsApp vs tienda online | comparativa
+- [x] Catálogo con pedidos por WhatsApp o tienda con pasarela | catálogo WhatsApp vs tienda online | comparativa → tienda-virtual-con-pasarela-de-pagos-o-venta-por-chat (2026-12-09)
 - [x] Cómo cobrar con PSE y Nequi en tu página web | cobrar con PSE en página web | informativa → como-cobrar-con-pse-y-nequi-en-tu-pagina-web (2026-11-23)
 - [x] Envíos para tiendas virtuales en Colombia: operadores e integración | envíos tienda virtual Colombia | informativa → envios-para-tiendas-virtuales-en-colombia-operadores-integracion (2026-12-01)
 - [x] WooCommerce o desarrollo propio para vender en línea | WooCommerce o tienda a medida | comparativa → woocommerce-o-desarrollo-propio-para-vender-en-linea (2026-12-02)
@@ -46,7 +46,7 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 
 ## Automatización e IA para empresas
 - [x] Automatizar procesos con n8n: ejemplos para pymes | automatización n8n | informativa → automatizar-procesos-con-n8n-ejemplos-para-pymes (2026-11-26)
-- [ ] Chatbot para empresa: cuándo sirve y cuándo no | chatbot para empresas | informativa
+- [x] Chatbot para empresa: cuándo sirve y cuándo no | chatbot para empresas | informativa → asistentes-virtuales-atencion-al-cliente-para-empresas (2026-12-09)
 - [x] Cómo integrar tus sistemas: facturación, inventario y ventas | integración de sistemas | informativa → como-integrar-tus-sistemas-facturacion-inventario-y-ventas (2026-12-02)
 - [x] Inteligencia artificial en pymes colombianas: usos reales | IA para pymes | informativa → inteligencia-artificial-pymes-colombianas-usos-reales (2026-11-23)
 - [x] Automatizar cotizaciones y seguimiento de clientes | automatizar cotizaciones | informativa → automatizar-cotizaciones-y-seguimiento-de-clientes (2026-12-04)
@@ -57,6 +57,6 @@ Territorio: software a medida, e-commerce, web, IoT, automatización, transforma
 - [x] Transformación digital para empresas del Huila | transformación digital Huila | informativa → transformacion-digital-empresas-del-huila (2026-11-23)
 - [x] Digitalizar una cooperativa: por dónde empezar | digitalizar cooperativa | informativa → digitalizar-una-cooperativa-por-donde-empezar (2026-12-07)
 - [x] Software para distribuidoras: pedidos, rutas e inventario | software para distribuidoras | comercial → software-para-distribuidoras-pedidos-rutas-e-inventario (2026-11-28)
-- [ ] Software para constructoras pequeñas: obras y materiales | software para constructoras | comercial
+- [x] Software para constructoras pequeñas: obras y materiales | software para constructoras | comercial → software-para-constructoras-pequenas-obras-y-materiales (2026-12-09)
 - [x] Tecnología para empresas de turismo en el sur del Huila | tecnología turismo Huila | informativa → tecnologia-para-empresas-de-turismo-en-el-sur-del-huila (2026-12-03)
 - [ ] Cómo digitalizar una empresa familiar sin traumatismos | digitalizar empresa familiar | informativa
