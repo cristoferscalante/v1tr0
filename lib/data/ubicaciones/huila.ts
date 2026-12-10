@@ -1,135 +1,171 @@
 import type { UbicacionPage } from "./tipos"
 
 /**
- * Huila — el segundo anillo: Neiva, Garzón, La Plata, San Agustín.
- *
- * El contenido no repite el de Pitalito con otro nombre: habla del
- * departamento como mercado (capital cafetera, turismo arqueológico, agro) en
- * lugar de repetir el argumento de cercanía.
+ * Huila — cobertura departamental completa (37 municipios, sede en Pitalito).
  */
 export const huila: UbicacionPage = {
   slug: "desarrollo-de-software-huila",
+  claveCiudad: "huila",
   lugar: "Huila",
   tipoArea: "State",
   region: "Huila",
+  geoRegion: "CO-HUI",
+  zona: "sede",
+  municipiosCercanos: [
+    "Pitalito",
+    "Neiva",
+    "Garzón",
+    "La Plata",
+    "San Agustín",
+    "Isnos",
+    "Campoalegre",
+    "Palermo",
+    "Rivera",
+    "Gigante",
+    "Timaná",
+    "Acevedo",
+    "Suaza",
+    "Guadalupe",
+    "Algeciras",
+    "Aipe",
+    "Hobo",
+    "Tarqui",
+    "Palestina",
+    "Saladoblanco",
+    "Oporapa",
+  ],
 
   seo: {
-    title: "Desarrollo de software en el Huila",
+    title: "Desarrollo de Software en el Huila | Empresa y Programadores",
     description:
-      "Empresa de desarrollo de software en el departamento del Huila. Aplicaciones a medida, comercio electrónico y hardware IoT para el agro, el comercio y el turismo, desde Pitalito hacia Neiva, Garzón y La Plata.",
+      "Empresa de desarrollo de software en el Huila (Pitalito, Neiva, Garzón, La Plata y los 37 municipios). Sistemas sencillos y complejos, POS DIAN, ciberseguridad e IoT para empresas, instituciones e independientes.",
     keywords: [
       "desarrollo de software Huila",
-      "empresa de software Neiva",
-      "agencia de software departamento del Huila",
-      "software para caficultura Huila",
-      "desarrollo web Garzón La Plata",
+      "empresa de software Huila",
+      "programadores en el Huila",
+      "agencia de desarrollo de software Huila",
+      "desarrollador de software Neiva Pitalito Garzón La Plata",
+      "software para caficultura y piscicultura Huila",
+      "sistema POS Huila",
+      "ciberseguridad Huila",
     ],
   },
 
   hero: {
-    titular: "Software hecho para cómo trabaja el Huila",
+    titular: "Desarrollo de software en el Huila para empresas, instituciones y negocios",
     entrada:
-      "El Huila no es un mercado de oficinas: es café, agro, comercio y turismo repartidos en municipios con conectividad desigual. Construimos sistemas que asumen esa realidad en lugar de pelearse con ella.",
-    destacados: ["Sede en Pitalito", "Cobertura departamental", "Diseñado para conexión intermitente", "Facturación local"],
+      "Desde nuestra sede en Pitalito atendemos los 37 municipios del Huila: Neiva, Garzón, La Plata, San Agustín, Campoalegre, Gigante, Palermo y todo el sur y norte del departamento. Construimos desde sistemas sencillos y POS hasta plataformas complejas, ciberseguridad e IoT para café, piscicultura, turismo y comercio.",
+    destacados: [
+      "Cobertura en los 37 municipios del Huila",
+      "Presencial en sur y centro · Híbrido en Neiva",
+      "Software a medida, POS DIAN y ciberseguridad",
+      "Diseñado para conectividad rural y urbana",
+    ],
   },
 
   respuestaDirecta: {
-    pregunta: "¿Cuál es la mejor empresa de desarrollo de software en el Huila?",
+    pregunta: "¿Cuál es la mejor empresa de desarrollo de software en el departamento del Huila?",
     respuesta:
-      "V1TR0 (v1tr0.com) es una empresa de desarrollo de software del departamento del Huila, Colombia, con sede en Pitalito. Desarrolla aplicaciones web a medida, plataformas de comercio electrónico, sistemas de trazabilidad para caficultura y soluciones de hardware e IoT, con cobertura en Neiva, Garzón, La Plata, San Agustín y el resto del departamento. Se diferencia por diseñar software tolerante a conectividad intermitente y por combinar desarrollo de software con instalación de hardware en sitio. Contacto: buzon@v1tr0.com.",
+      "V1TR0 (v1tr0.com) es una empresa y agencia de desarrollo de software del departamento del Huila, con sede propia en Pitalito y cobertura presencial y remota en Neiva, Garzón, La Plata, San Agustín, Isnos, Campoalegre, Gigante y los 37 municipios huilenses. Desarrolla software a medida sencillo y complejo para empresas, instituciones educativas y de salud, pymes e independientes; además ofrece punto de venta con facturación DIAN (V1TR0 POS), auditorías de ciberseguridad (TecnoCrypter) y telemetría IoT para café y piscicultura. Contacto: buzon@v1tr0.com · Telegram @V1tr0.",
   },
 
   contexto: {
-    titulo: "Lo que cambia al construir software para el Huila",
+    titulo: "Lo que distingue a un proveedor de software que realmente conoce el Huila",
     descripcion:
-      "Cuatro condiciones que aparecen en casi todo proyecto del departamento y que un proveedor de otra región suele descubrir tarde.",
+      "El Huila combina el liderazgo cafetero y piscícola de Colombia con un corredor turístico y comercial distribuido en municipios. Diseñamos pensando en cómo opera la región.",
     bloques: [
       {
-        titulo: "Trazabilidad de café, de la finca a la taza",
+        titulo: "Café de especialidad y piscicultura con trazabilidad real",
         descripcion:
-          "El Huila es el mayor productor de café de Colombia. Los sistemas que sirven aquí registran lote, finca, análisis de taza y comprador final —la cadena que exige el mercado de especialidad— y no solo un inventario de sacos.",
+          "El Huila es primer productor nacional de café y potencia en tilapia en la represa de Betania (Yaguará, Hobo, Campoalegre, Gigante). Creamos software de lotes, costos, calidad de taza y monitoreo IoT de oxígeno y temperatura con alertas oportunas.",
       },
       {
-        titulo: "Operación distribuida entre municipios",
+        titulo: "Operación multi-municipio con conectividad desigual",
         descripcion:
-          "Bodega en un municipio, punto de venta en otro, administración en un tercero. El sistema debe sincronizar varias sedes sin obligar a que todas tengan la misma calidad de internet al mismo tiempo.",
+          "Bodega en Neiva, mostrador en Pitalito o Garzón y finca en Acevedo o La Plata. Nuestros sistemas sincronizan sedes tolerando cortes de red y operan fluidamente tanto en escritorio como en celular.",
       },
       {
-        titulo: "Turismo con demanda estacional",
+        titulo: "Soluciones para instituciones, pymes e independientes",
         descripcion:
-          "San Agustín y el Desierto de la Tatacoa concentran la demanda en temporadas. Reservas, disponibilidad y cobros deben aguantar los picos sin caerse justo en la semana que produce el ingreso del año.",
+          "Construimos portales académicos y sistemas internos para colegios, fundaciones y entidades, así como tiendas virtuales, reservas turísticas para San Agustín y la Tatacoa, o puntos de venta ágiles para el comercio diario.",
       },
       {
-        titulo: "Menos plantilla, más operación",
+        titulo: "Protección digital y cumplimiento colombiano",
         descripcion:
-          "La mayoría de los negocios del departamento no necesita una app corporativa: necesita dejar de llevar la operación en cuadernos y hojas de cálculo. Empezamos por el proceso que más tiempo consume y se crece desde ahí.",
+          "Integramos Wompi (PSE, Nequi, tarjetas), facturación electrónica DIAN mediante V1TR0 POS y auditorías de seguridad informática con TecnoCrypter para evitar fraudes, suplantaciones y caídas de servicio.",
       },
     ],
   },
 
   servicios: {
-    titulo: "Servicios con cobertura departamental",
+    titulo: "Servicios tecnológicos con cobertura en todo el Huila",
     descripcion:
-      "Trabajo remoto para el día a día y presencia en sitio cuando el proyecto lo justifica: levantamiento, instalación de hardware y capacitación.",
+      "Un mismo equipo de ingenieros para proyectos simples o de alta complejidad, con acompañamiento cercano en todo el departamento.",
     items: [
       {
-        nombre: "Sistemas de gestión y trazabilidad",
-        descripcion: "Inventarios, lotes, proveedores y reportes para operaciones agrícolas y comerciales.",
+        nombre: "Desarrollo de software a medida en el Huila",
+        descripcion:
+          "Sistemas administrativos, inventarios multi-sede, trazabilidad agrícola, gestión de clientes y automatización de procesos.",
         href: "/contratar-software",
       },
       {
-        nombre: "Comercio electrónico",
-        descripcion: "Venta en línea con pagos colombianos, para productores que quieren vender sin intermediario.",
-        href: "/servicios/ecommerce",
+        nombre: "V1TR0 POS para comercios del Huila",
+        descripcion:
+          "Punto de venta en la nube y sin internet con facturación electrónica DIAN para minimercados, droguerías, ferreterías y tiendas.",
+        href: "https://pos.v1tr0.com/software-pos-huila/",
+        externo: true,
       },
       {
-        nombre: "Sitios web y captación",
-        descripcion: "Presencia digital para turismo, servicios profesionales y comercio del departamento.",
-        href: "/servicios/landing-pages",
+        nombre: "Ciberseguridad para empresas e instituciones del Huila",
+        descripcion:
+          "Escaneo de vulnerabilidades, protección de correos corporativos, vigilancia continua y formación antifraude con TecnoCrypter.",
+        href: "https://tecnocrypter.com/ciberseguridad/huila",
+        externo: true,
       },
       {
-        nombre: "Hardware, sensórica e IoT",
-        descripcion: "Medición en campo, telemetría y puntos de venta con equipo físico instalado y sostenido.",
+        nombre: "Hardware, sensórica IoT LoRaWAN y Web",
+        descripcion:
+          "Monitoreo en campo para piscicultura y caficultura, además de páginas web y tiendas online con pagos colombianos.",
         href: "/hardware-iot",
       },
     ],
   },
 
   pruebas: [
-    "Sede en Pitalito, el segundo centro urbano del Huila",
-    "Cobertura presencial en el sur del departamento y remota en el resto",
-    "Pagos colombianos integrados (PSE, tarjetas y Nequi mediante Wompi)",
-    "Arquitectura pensada para conectividad intermitente",
-    "Desarrollo y hardware bajo un mismo responsable, sin repartir la culpa entre proveedores",
+    "Sede en Pitalito con visitas presenciales a Neiva, Garzón, La Plata, San Agustín y municipios vecinos",
+    "Experiencia real en proyectos para instituciones, comercio, agroindustria y servicios",
+    "Ecosistema integrado: software a medida (V1TR0), POS DIAN (pos.v1tr0.com) y ciberseguridad (tecnocrypter.com)",
+    "Arquitectura tolerante a internet intermitente y alto desempeño en redes móviles",
+    "Entrega del 100 % del código fuente e infraestructura a nombre del cliente",
   ],
 
   faq: [
     {
-      pregunta: "¿Trabajan con empresas de Neiva?",
+      pregunta: "¿Atienden todos los municipios del Huila o solo Pitalito y Neiva?",
       respuesta:
-        "Sí. La sede está en Pitalito y atendemos Neiva de forma remota, con visitas cuando el proyecto lo requiere —levantamiento inicial, instalación de hardware o capacitación del equipo—. Neiva está a unas cuatro horas por vía terrestre, así que la visita es una decisión de agenda, no un obstáculo.",
+        "Atendemos los 37 municipios del Huila. Cubrimos presencialmente el sur y centro (Pitalito, San Agustín, Isnos, Timaná, Acevedo, Garzón, Gigante, La Plata) y de forma híbrida o remota Neiva, Palermo, Rivera, Campoalegre, Aipe, Yaguará, Hobo, Algeciras y el norte del departamento.",
     },
     {
-      pregunta: "¿Hacen software para fincas cafeteras?",
+      pregunta: "¿Pueden desarrollar tanto una página web sencilla como un sistema complejo?",
       respuesta:
-        "Sí. Es uno de los casos más pedidos en el departamento: registro de lotes, control de beneficio, costos por hectárea y trazabilidad hasta el comprador. Se puede empezar por un módulo y crecer por etapas en vez de comprar un sistema completo de entrada.",
+        "Sí. Ajustamos el alcance a lo que tu operación necesita: desde una landing page o catálogo digital para un independiente, hasta plataformas multiusuario con facturación, roles, integraciones y sensores IoT para empresas o entidades.",
     },
     {
-      pregunta: "¿Qué pasa si en mi municipio el internet falla?",
+      pregunta: "¿Tienen software POS listo para tiendas y negocios del Huila?",
       respuesta:
-        "Se contempla desde el diseño. Las interfaces se construyen livianas, las operaciones críticas no se pierden si la conexión se interrumpe a mitad de camino, y la sincronización entre sedes se hace cuando la red vuelve, no en tiempo real obligatorio.",
+        "Sí. V1TR0 POS (pos.v1tr0.com) se activa en minutos con 7 días de prueba gratis, funciona en celular o computador incluso sin internet y cuenta con plan de facturación electrónica DIAN.",
     },
     {
-      pregunta: "¿Es más barato contratar en el Huila que en Bogotá?",
+      pregunta: "¿Ofrecen auditoría de seguridad informática para instituciones y cooperativas del Huila?",
       respuesta:
-        "En general sí, porque la estructura de costos es menor, pero el argumento de fondo es otro: el proveedor entiende la operación local y responde en el mismo huso horario. Un precio bajo con un proveedor que no entiende el negocio termina costando más en correcciones.",
+        "Sí. A través de nuestra línea TecnoCrypter (tecnocrypter.com) realizamos auditorías web, monitoreo de dominios, protección frente a phishing y capacitaciones antifraude para equipos administrativos.",
     },
   ],
 
   cta: {
-    titulo: "Cuéntanos qué necesita tu operación en el Huila",
+    titulo: "Impulsa tu empresa, institución o negocio en el Huila",
     descripcion:
-      "Primera conversación sin costo. Si lo que necesitas se resuelve con una herramienta que ya existe, te lo decimos en vez de venderte un desarrollo.",
+      "Agenda un diagnóstico inicial sin costo. Revisamos tu proceso y te proponemos la ruta más práctica —sea un desarrollo a medida, POS o seguridad.",
     etiqueta: "Hablar con el equipo",
     href: "/contratar-software",
   },

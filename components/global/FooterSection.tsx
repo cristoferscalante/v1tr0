@@ -8,7 +8,7 @@ import Link from "next/link"
 import useSnapAnimations from '@/hooks/use-snap-animations'
 import { usePathname } from "next/navigation"
 import { siteConfig } from "@/config/site"
-import { ubicacionPages } from "@/lib/data/ubicaciones"
+import { footerUbicacionSlugs, ubicacionPages } from "@/lib/data/ubicaciones"
 
 import {
   LinkedInIcon,
@@ -40,12 +40,18 @@ const socialLinks = [
 
 /** Columna de servicios: las rutas por las que entra un cliente que ya decidió. */
 const serviciosLinks = [
-  { href: "/contratar-software", label: "Contratar software" },
+  { href: "/contratar-software", label: "Software a medida" },
   { href: "/hardware-iot", label: "Hardware e IoT" },
   { href: "/servicios/ecommerce", label: "Comercio electrónico" },
-  { href: "/servicios/landing-pages", label: "Landing pages" },
+  { href: "/servicios/landing-pages", label: "Landing pages y webs" },
   { href: "/tienda", label: "Tienda" },
+  { href: "https://pos.v1tr0.com/cobertura/", label: "Sistema POS (DIAN)", external: true },
+  { href: "https://tecnocrypter.com/ciberseguridad", label: "Ciberseguridad", external: true },
 ]
+
+const footerUbicaciones = footerUbicacionSlugs
+  .map((slug) => ubicacionPages.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
 
 /** Columna de empresa: lo que se consulta antes de decidir. */
 const empresaLinks = [
@@ -162,9 +168,20 @@ const FooterSection = forwardRef<HTMLDivElement, FooterSectionProps>(() => {
             <ul className="space-y-2.5">
               {serviciosLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} prefetch={false} className={enlaceColumna}>
-                    {link.label}
-                  </Link>
+                  {"external" in link && link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={enlaceColumna}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link href={link.href} prefetch={false} className={enlaceColumna}>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -173,18 +190,26 @@ const FooterSection = forwardRef<HTMLDivElement, FooterSectionProps>(() => {
           <nav aria-label="Cobertura" className={navColumna}>
             <h3 className={tituloColumna}>Cobertura</h3>
             {/*
-              Sin estos enlaces las páginas por ubicación serían huérfanas:
-              alcanzables solo desde el sitemap, sin autoridad interna que las
-              respalde. El pie las conecta con todas las páginas del sitio.
+              Conecta las plazas prioritarias desde el pie y apunta al directorio
+              `/cobertura` para que las 19 plazas queden a 2 clics del inicio.
             */}
-            <ul className="space-y-2.5">
-              {ubicacionPages.map((page) => (
+            <ul className="space-y-2">
+              {footerUbicaciones.map((page) => (
                 <li key={page.slug}>
                   <Link href={`/${page.slug}`} prefetch={false} className={enlaceColumna}>
                     Software en {page.lugar}
                   </Link>
                 </li>
               ))}
+              <li className="pt-1">
+                <Link
+                  href="/cobertura"
+                  prefetch={false}
+                  className="text-sm font-semibold text-[#08A696] transition-colors hover:underline dark:text-[#26FFDF]"
+                >
+                  Ver toda la cobertura →
+                </Link>
+              </li>
             </ul>
           </nav>
 

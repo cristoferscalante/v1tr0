@@ -44,11 +44,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   // `template` deja que cada ruta ponga solo su nombre y herede la marca.
   title: {
-    default: "V1TR0 | Desarrollo de software a medida en Pitalito, Huila",
+    default: "V1TR0 | Desarrollo de Software en Pitalito y Colombia — A Medida",
     template: "%s | V1TR0",
   },
   description:
-    "Empresa de desarrollo de software en Pitalito, Huila. Construimos aplicaciones web, comercio electrónico, hardware e IoT a medida para empresas de Colombia.",
+    "Empresa y agencia de desarrollo de software en Pitalito, Huila y toda Colombia. Programadores para empresas, instituciones, pymes e independientes. Sistemas sencillos o complejos, POS y seguridad. Cotiza sin costo.",
   keywords: [...siteConfig.metadata.keywords],
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.company.name, url: siteConfig.url }],
@@ -65,15 +65,16 @@ export const metadata: Metadata = {
     locale: "es_CO",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "V1TR0 | Desarrollo de software a medida en Pitalito, Huila",
+    title: "V1TR0 | Desarrollo de Software en Pitalito, Huila y Colombia",
     description:
-      "Empresa de desarrollo de software en Pitalito, Huila. Aplicaciones web, comercio electrónico, hardware e IoT a medida para empresas de Colombia.",
+      "Programadores y empresa de desarrollo de software a medida para negocios grandes y pequeños, instituciones e independientes en Pitalito, el sur de Colombia y todo el país.",
   },
   twitter: {
     card: "summary_large_image",
     site: siteConfig.seo.twitter.site,
-    title: "V1TR0 | Desarrollo de software a medida en Pitalito, Huila",
-    description: "Aplicaciones web, comercio electrónico, hardware e IoT a medida. Pitalito, Huila, Colombia.",
+    title: "V1TR0 | Desarrollo de Software en Pitalito y Colombia",
+    description:
+      "Software a medida (sencillo o complejo), sistemas POS, ciberseguridad e IoT para empresas, instituciones e independientes en Colombia.",
   },
   robots: {
     index: true,
@@ -83,11 +84,18 @@ export const metadata: Metadata = {
     // en lugar de las dos líneas que toma por defecto.
     googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
   },
-  generator: 'v0.dev',
+  manifest: "/site.webmanifest",
   icons: {
-    icon: '/imagenes/logos/v1tr01.ico',
-    shortcut: '/imagenes/logos/v1tr01.ico',
-    apple: '/imagenes/logos/v1tr01.ico',
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 }
 

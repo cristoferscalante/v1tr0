@@ -14,17 +14,17 @@ export const softwarePage: RoutePage = {
   category: "Cómo trabajamos",
   name: "Contratar software",
   seo: {
-    title: "Contratar software a medida en Colombia: cómo funciona",
+    title: "Contratar Desarrollo de Software a Medida en Colombia | Cotiza",
     description:
-      "Qué incluye contratar desarrollo de software a medida con V1TR0: fases, entregables, precios por alcance y los principios SOLID y Gestalt con los que construimos. Explicado sin jerga.",
+      "Contrata programadores y desarrollo de software a medida en Colombia para empresas, instituciones, pymes e independientes. Sistemas sencillos o complejos con alcance cerrado, entregas cada 2 semanas y código 100% tuyo.",
     keywords: [
-      "contratar software a medida",
+      "contratar desarrollo de software a medida",
+      "contratar programador Colombia",
       "desarrollo de software Colombia",
-      "cuánto cuesta una aplicación web",
+      "software para empresas instituciones e independientes",
+      "cuánto cuesta una aplicación web en Colombia",
       "fases de un proyecto de software",
-      "principios SOLID explicados",
-      "principios de Gestalt en interfaces",
-      "empresa de desarrollo web",
+      "empresa y agencia de desarrollo web Colombia",
     ],
   },
   hero: {

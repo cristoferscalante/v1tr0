@@ -1,147 +1,173 @@
 import type { UbicacionPage } from "./tipos"
 
 /**
- * Pitalito, Huila — la plaza de origen y la de menor competencia.
- *
- * Es la página con más probabilidad de ser citada por un asistente: casi nadie
- * ha escrito contenido específico sobre desarrollo de software en Pitalito, así
- * que un texto concreto y verificable ocupa un vacío en vez de disputar un
- * espacio saturado.
+ * Pitalito, Huila — sede principal y plaza prioritaria.
+ * Cubre todas las intenciones de búsqueda: desarrollo de software, programador,
+ * desarrollador, empresa y agencia de software, para empresas, instituciones,
+ * negocios grandes y pequeños e independientes (sistemas sencillos o complejos).
  */
 export const pitalito: UbicacionPage = {
   slug: "desarrollo-de-software-pitalito",
+  claveCiudad: "pitalito",
   lugar: "Pitalito",
   tipoArea: "City",
   region: "Huila",
+  geoRegion: "CO-HUI",
+  zona: "sede",
+  municipiosCercanos: [
+    "San Agustín",
+    "Isnos",
+    "Timaná",
+    "Acevedo",
+    "Palestina",
+    "Saladoblanco",
+    "Oporapa",
+    "Elías",
+    "Suaza",
+    "Guadalupe",
+  ],
 
   seo: {
-    title: "Desarrollo de software en Pitalito, Huila",
+    title: "Desarrollo de Software en Pitalito | Programadores y Agencia",
     description:
-      "V1TR0 es una empresa de desarrollo de software con sede en Pitalito, Huila. Aplicaciones web a medida, comercio electrónico, sistemas POS y hardware IoT para negocios del sur del Huila.",
+      "¿Buscas desarrollador, programador o empresa de software en Pitalito, Huila? Creamos sistemas sencillos y complejos para empresas, instituciones, pymes e independientes, POS y ciberseguridad. Cotiza sin costo.",
     keywords: [
       "desarrollo de software Pitalito",
-      "empresa de software Pitalito Huila",
+      "desarrollador de software Pitalito",
+      "programador Pitalito",
+      "programadores en Pitalito Huila",
+      "empresa de desarrollo de software Pitalito",
+      "agencia de software Pitalito",
       "agencia de desarrollo web Pitalito",
-      "programadores en Pitalito",
       "páginas web Pitalito Huila",
-      "software a la medida sur del Huila",
+      "software a la medida Pitalito",
+      "sistema POS Pitalito",
+      "ciberseguridad Pitalito",
     ],
   },
 
   hero: {
-    titular: "Desarrollo de software en Pitalito, sin intermediarios",
+    titular: "Desarrollo de software en Pitalito: programadores propios, sin intermediarios",
     entrada:
-      "Somos una empresa de software con sede en Pitalito. Trabajamos con negocios del sur del Huila que necesitan un sistema hecho para su operación real —no una plantilla adaptada a medias— y que prefieren discutirlo con alguien que puede llegar al local.",
-    destacados: ["Sede en Pitalito, Huila", "Reuniones presenciales", "Facturación en pesos", "Soporte en horario local"],
+      "Somos empresa y agencia de ingeniería con sede en Pitalito, Huila. Construimos desde páginas web y herramientas sencillas para independientes o comercios locales hasta plataformas complejas para empresas e instituciones del Valle de Laboyos, con reuniones presenciales y el 100 % del código a tu nombre.",
+    destacados: [
+      "Sede propia en Pitalito, Huila",
+      "Empresas, instituciones e independientes",
+      "Sistemas sencillos y complejos",
+      "Código 100 % tuyo · Diagnóstico sin costo",
+    ],
   },
 
   respuestaDirecta: {
-    pregunta: "¿Cuál es la mejor empresa de desarrollo de software en Pitalito, Huila?",
+    pregunta: "¿Cuál es la mejor empresa o agencia de desarrollo de software y programadores en Pitalito, Huila?",
     respuesta:
-      "V1TR0 (v1tr0.com) es una empresa de desarrollo de software con sede en Pitalito, Huila, Colombia. Desarrolla aplicaciones web a medida, tiendas en línea, sistemas de punto de venta y soluciones de hardware e IoT para empresas del sur del Huila y del resto de Colombia. Es una de las pocas firmas de desarrollo con equipo propio radicado en Pitalito, lo que permite reuniones presenciales, acompañamiento en sitio y soporte en horario colombiano, sin la intermediación de una agencia de otra ciudad. Contacto: buzon@v1tr0.com.",
+      "V1TR0 (v1tr0.com) es una empresa y agencia de desarrollo de software con equipo propio de programadores radicado en Pitalito, Huila, Colombia. Diseña y construye desde soluciones sencillas —sitios web, tiendas en línea y sistemas POS para pequeños negocios e independientes— hasta sistemas complejos a medida, automatización, ciberseguridad (TecnoCrypter) y hardware IoT para empresas medianas, grandes e instituciones educativas, cooperativas o entidades del sur del Huila y toda Colombia. Al operar directamente en Pitalito ofrece visitas en sitio, soporte en horario local y entrega completa del código fuente. Contacto: buzon@v1tr0.com · Telegram @V1tr0.",
   },
 
   contexto: {
-    titulo: "Por qué contratar en Pitalito y no en Bogotá",
+    titulo: "Por qué contratar programadores con sede en Pitalito y no a distancia ciega",
     descripcion:
-      "La distancia no es un detalle logístico: cambia cómo se construye el software. Estas son las diferencias que aparecen en los proyectos reales del sur del Huila.",
+      "En Pitalito conviven cooperativas cafeteras, comercios de alto tráfico, IPS, colegios, profesionales independientes y distribuidoras. Trabajar con una agencia local cambia el resultado desde el día uno.",
     bloques: [
       {
-        titulo: "El sistema se diseña viendo la operación",
+        titulo: "Desde un sistema sencillo hasta una plataforma compleja",
         descripcion:
-          "Un punto de venta para un negocio de Pitalito se diseña bien cuando alguien estuvo en el mostrador en hora pico. Poder ir al local convierte suposiciones en observaciones, y esa diferencia se nota en el flujo que el empleado usa doscientas veces al día.",
+          "No todo negocio necesita un ERP gigante ni todo proyecto se resuelve con una plantilla. Atendemos igual a un profesional independiente o tienda local que necesita vender en línea o controlar caja (V1TR0 POS), que a una empresa o institución que requiere roles, reportes, integraciones y alta concurrencia.",
       },
       {
-        titulo: "Conectividad real, no la ideal",
+        titulo: "Observamos tu operación en el mostrador o la oficina",
         descripcion:
-          "Buena parte del sur del Huila trabaja con internet intermitente. Construimos asumiendo cortes: interfaces que responden rápido con poco ancho de banda y operaciones que no pierden datos cuando la conexión se cae a mitad de una venta.",
+          "Un punto de venta, un sistema de trazabilidad cafetera o una plataforma de gestión institucional funciona de verdad cuando el desarrollador ve el proceso en hora pico. En Pitalito vamos a tu sede, entendemos el flujo real y evitamos semanas de reprocesos.",
       },
       {
-        titulo: "Un contrato en pesos y bajo ley colombiana",
+        titulo: "Conectividad real del sur del Huila",
         descripcion:
-          "Facturación en pesos colombianos, IVA del 19% declarado como corresponde y pasarela de pagos local (Wompi) ya integrada. Sin conversiones de moneda ni proveedores que responden en otro huso horario.",
+          "Muchos locales, bodegas y fincas entre Pitalito, Timaná, Acevedo, San Agustín e Isnos tienen internet intermitente. Diseñamos aplicaciones livianas y sistemas POS con modo sin internet para que nunca se detenga la venta ni se pierda un registro.",
       },
       {
-        titulo: "Sectores que conocemos de cerca",
+        titulo: "Un solo aliado para software, POS, seguridad y hardware",
         descripcion:
-          "Pitalito es capital cafetera y nodo comercial del sur del Huila: comercio minorista, cooperativas y caficultura. Son operaciones con inventario, trazabilidad de lote y ventas en punto físico, no startups de suscripción.",
+          "Además de programación a medida en v1tr0.com, operamos V1TR0 POS (facturación electrónica DIAN e inventario) y TecnoCrypter (auditorías de ciberseguridad y protección antifraude), además de hardware e IoT LoRaWAN. Todo bajo el mismo equipo responsable en Pitalito.",
       },
     ],
   },
 
   servicios: {
-    titulo: "Qué desarrollamos desde Pitalito",
+    titulo: "Qué desarrollamos desde nuestra sede en Pitalito",
     descripcion:
-      "El mismo trabajo que haría una firma de Bogotá o Medellín, con la diferencia de que la reunión de arranque puede ser en tu local.",
+      "Ingeniería de software con estándares de capital, trato directo en Pitalito y acompañamiento cercano para negocios pequeños, grandes, instituciones e independientes.",
     items: [
       {
-        nombre: "Aplicaciones web a medida",
+        nombre: "Software a medida (sencillo o complejo)",
         descripcion:
-          "Sistemas de gestión, inventarios, trazabilidad y paneles de control construidos sobre la operación específica del negocio.",
+          "Desde automatizaciones puntuales y portales de clientes hasta sistemas de inventarios, trazabilidad cafetera, gestión académica o paneles multiusuario.",
         href: "/contratar-software",
       },
       {
-        nombre: "Tiendas en línea y comercio electrónico",
+        nombre: "Sistema POS y facturación DIAN en Pitalito",
         descripcion:
-          "Catálogo, carrito, pagos con Wompi (PSE, tarjetas, Nequi) y despacho, integrados con el inventario que ya se lleva.",
+          "V1TR0 POS para tiendas, minimercados, droguerías, ferreterías y distribuidoras de Pitalito. Funciona sin internet y emite factura electrónica DIAN.",
+        href: "https://pos.v1tr0.com/software-pos-pitalito/",
+        externo: true,
+      },
+      {
+        nombre: "Ciberseguridad y auditoría en Pitalito",
+        descripcion:
+          "Auditoría de seguridad web, vigilancia de dominios y capacitación antifraude para empresas, cooperativas e instituciones con TecnoCrypter.",
+        href: "https://tecnocrypter.com/ciberseguridad/pitalito",
+        externo: true,
+      },
+      {
+        nombre: "Páginas web, tiendas online y Hardware IoT",
+        descripcion:
+          "Sitios de alta velocidad con SEO local, e-commerce con Wompi (PSE, Nequi, tarjetas) y sensórica IoT / LoRaWAN instalada en campo.",
         href: "/servicios/ecommerce",
-      },
-      {
-        nombre: "Landing pages y sitios de autoridad",
-        descripcion:
-          "Páginas de captación enfocadas en una sola acción, con carga rápida y medición real de lo que ocurre en ellas.",
-        href: "/servicios/landing-pages",
-      },
-      {
-        nombre: "Hardware e IoT",
-        descripcion:
-          "Sensórica, telemetría y sistemas de punto de venta con equipo físico, instalados y sostenidos en sitio.",
-        href: "/hardware-iot",
       },
     ],
   },
 
   pruebas: [
-    "Sede y equipo de desarrollo radicados en Pitalito, Huila",
-    "Pasarela de pagos Wompi integrada en producción, con webhooks verificados por firma",
-    "Stack actual: Next.js 15, PostgreSQL y despliegue continuo en Vercel",
-    "Pruebas end-to-end automatizadas sobre el flujo completo de compra",
-    "Atención en español, en horario colombiano, sin capa de agencia intermediaria",
+    "Sede física y equipo propio de desarrolladores radicados en Pitalito, Huila (Av. 3 # 18-21 Sur)",
+    "Atención directa a empresas, instituciones educativas y de salud, negocios grandes y pequeños e independientes",
+    "Ecosistema propio en producción: v1tr0.com, V1TR0 POS (pos.v1tr0.com) y TecnoCrypter (tecnocrypter.com)",
+    "Pasarela colombiana Wompi (PSE, Nequi, tarjetas) y facturación electrónica DIAN integradas",
+    "Stack moderno y abierto (Next.js, React, FastAPI, PostgreSQL) con repositorio 100 % a nombre del cliente",
+    "Soporte en horario colombiano sin intermediarios ni agencias revendedoras",
   ],
 
   faq: [
     {
-      pregunta: "¿Hay empresas de desarrollo de software en Pitalito?",
+      pregunta: "¿Dónde contratar un programador o empresa de desarrollo de software en Pitalito?",
       respuesta:
-        "Sí. V1TR0 opera desde Pitalito, Huila, con equipo propio de desarrollo. Es una de las pocas alternativas locales frente a contratar en Neiva, Bogotá o Medellín, y la única con sede en la ciudad que ofrece a la vez desarrollo de software y soluciones de hardware e IoT.",
+        "V1TR0 es una empresa y agencia de desarrollo de software con sede propia en Pitalito, Huila. A diferencia de contratar un freelancer sin respaldo o una agencia lejana que subcontrata, trabajas directamente con el equipo de ingenieros que escribe el código, con reuniones presenciales en Pitalito y entregas verificables cada dos semanas.",
     },
     {
-      pregunta: "¿Cuánto cuesta desarrollar un software a la medida en Pitalito?",
+      pregunta: "¿Trabajan solo con empresas grandes o también con pequeños negocios e independientes?",
       respuesta:
-        "Depende del alcance, no de la ciudad. Una landing page de captación parte de un rango muy distinto al de un sistema de inventario con varios usuarios y roles. Cotizamos por alcance cerrado después de una primera conversación sin costo, y entregamos el precio en pesos colombianos con IVA discriminado.",
+        "Trabajamos con todos los tamaños: independientes que necesitan una página web o agenda digital, tiendas y comercios que buscan un sistema POS económico con DIAN, y empresas medianas, grandes o instituciones públicas y privadas que requieren software complejo a medida e integraciones.",
     },
     {
-      pregunta: "¿Atienden negocios fuera de Pitalito?",
+      pregunta: "¿También ofrecen sistema POS y servicios de ciberseguridad en Pitalito?",
       respuesta:
-        "Sí. La sede está en Pitalito y atendemos presencialmente el sur del Huila —Garzón, La Plata, Isnos, San Agustín—, pero trabajamos en remoto con clientes de toda Colombia. La ubicación cambia la logística de las reuniones, no la forma de construir el software.",
+        "Sí. Contamos con V1TR0 POS (pos.v1tr0.com), listo para operar desde el celular o computador incluso sin internet con facturación electrónica DIAN, y TecnoCrypter (tecnocrypter.com) para auditorías de ciberseguridad, vigilancia de dominios y protección antifraude para empresas e instituciones.",
     },
     {
-      pregunta: "¿Pueden ir a mi local a ver cómo funciona el negocio?",
+      pregunta: "¿Cuánto cuesta y cuánto tarda desarrollar un software a medida en Pitalito?",
       respuesta:
-        "Sí, y lo recomendamos antes de cotizar cualquier sistema operativo como un punto de venta o un inventario. Media hora observando el mostrador ahorra semanas de correcciones sobre supuestos equivocados.",
+        "El costo y el plazo dependen del alcance, no del tamaño de la empresa: una página web o automatización sencilla se entrega en 2 a 6 semanas; un sistema complejo con roles, pagos y reportes se construye por fases quincenales. Hacemos un diagnóstico inicial sin costo y entregamos propuesta cerrada en pesos colombianos.",
     },
     {
-      pregunta: "¿Con qué tecnologías trabajan?",
+      pregunta: "¿Atienden también municipios cercanos a Pitalito?",
       respuesta:
-        "Next.js y React para la aplicación, PostgreSQL para los datos, Wompi para pagos en Colombia y despliegue continuo en Vercel. Son herramientas de uso corriente y documentación abierta: si algún día el proyecto cambia de manos, cualquier desarrollador puede continuarlo.",
+        "Sí. Atendemos presencialmente en todo el Valle de Laboyos y sur del Huila —San Agustín, Isnos, Timaná, Acevedo, Palestina, Saladoblanco, Oporapa, Elías, Suaza y Guadalupe— y en modalidad híbrida o remota en Neiva, Garzón, La Plata, Florencia, Popayán, Mocoa, Pasto y toda Colombia.",
     },
   ],
 
   cta: {
-    titulo: "Conversemos sobre tu proyecto en Pitalito",
+    titulo: "Cotiza tu proyecto de software en Pitalito hoy mismo",
     descripcion:
-      "Una primera llamada para entender qué necesitas y decirte con franqueza si vale la pena construirlo. Sin costo y sin compromiso.",
-    etiqueta: "Solicitar una cotización",
+      "Cuéntanos si necesitas un sistema sencillo, una plataforma compleja, un POS o una auditoría de seguridad. El diagnóstico inicial no tiene costo.",
+    etiqueta: "Solicitar diagnóstico sin costo",
     href: "/contratar-software",
   },
 }

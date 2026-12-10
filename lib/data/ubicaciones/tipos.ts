@@ -4,8 +4,9 @@
  * El contenido está separado de la presentación a propósito: una página por
  * ciudad sin sustancia propia es una *doorway page*, y tanto Google como los
  * motores de respuesta la descartan. Este tipo obliga a escribir lo que hace
- * distinta a cada plaza —contexto, casos, precios, preguntas reales— antes de
- * que la ruta pueda siquiera compilar.
+ * distinta a cada plaza —contexto económico real, municipios del entorno,
+ * casos, preguntas reales y enlace al ecosistema POS y ciberseguridad— antes
+ * de que la ruta pueda siquiera compilar.
  */
 
 /** Respuesta breve y auto-contenida, escrita para ser citada tal cual. */
@@ -29,6 +30,7 @@ export interface ServicioLocal {
   nombre: string
   descripcion: string
   href: string
+  externo?: boolean
 }
 
 export interface PreguntaFrecuente {
@@ -36,15 +38,25 @@ export interface PreguntaFrecuente {
   respuesta: string
 }
 
+export type ZonaUbicacion = "sede" | "sur-colombia" | "capitales" | "nacional"
+
 export interface UbicacionPage {
   /** Slug literal de la URL; coincide con la intención de búsqueda. */
   slug: string
+  /** Identificador corto de la plaza para cruzar con POS y TecnoCrypter (ej. `pitalito`, `neiva`). */
+  claveCiudad: string
   /** Nombre del lugar tal como se nombra en el texto. */
   lugar: string
   /** Tipo de zona para el dato estructurado (`City`, `State`, `Country`). */
   tipoArea: "City" | "State" | "Country"
   /** Región administrativa que contiene al lugar; vacío para el país. */
   region?: string
+  /** Código ISO 3166-2:CO para meta `geo.region` (ej. `CO-HUI`, `CO-CAQ`, `CO-DC`, `CO`). */
+  geoRegion: string
+  /** Grupo geográfico para el mapa de `/cobertura` y el pie de página. */
+  zona: ZonaUbicacion
+  /** Municipios vecinos o área metropolitana atendidos desde esta plaza. */
+  municipiosCercanos?: string[]
 
   seo: {
     title: string

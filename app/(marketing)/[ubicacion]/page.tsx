@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import {
   ContextoSection,
+  MunicipiosCercanosSection,
   PruebasSection,
   RespuestaDirecta,
   ServiciosSection,
@@ -62,8 +63,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: page.seo.description,
     },
     other: {
-      // Señales geográficas heredadas, todavía leídas por varios rastreadores.
-      "geo.region": page.region ? `CO-HUI` : "CO",
+      // Señales geográficas ISO 3166-2:CO específicas para cada plaza.
+      "geo.region": page.geoRegion,
       "geo.placename": page.lugar,
     },
   }
@@ -112,11 +113,17 @@ export default async function UbicacionRoute({ params }: PageProps) {
         description: page.seo.description,
         url,
         provider: { "@id": ORGANIZATION_ID },
-        areaServed: {
-          "@type": page.tipoArea,
-          name: page.lugar,
-          ...(page.region && page.region !== page.lugar ? { containedInPlace: { "@type": "State", name: page.region } } : {}),
-        },
+        areaServed: [
+          {
+            "@type": page.tipoArea,
+            name: page.lugar,
+            ...(page.region && page.region !== page.lugar ? { containedInPlace: { "@type": "State", name: page.region } } : {}),
+          },
+          ...(page.municipiosCercanos ?? []).map((municipio) => ({
+            "@type": "City",
+            name: municipio,
+          })),
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: `Servicios en ${page.lugar}`,
@@ -161,6 +168,7 @@ export default async function UbicacionRoute({ params }: PageProps) {
       <RespuestaDirecta page={page} />
       <ContextoSection page={page} />
       <ServiciosSection page={page} />
+      <MunicipiosCercanosSection page={page} />
       <PruebasSection page={page} />
       <UbicacionFaq page={page} />
       <UbicacionCta page={page} />

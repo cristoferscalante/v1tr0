@@ -1,140 +1,172 @@
 import type { UbicacionPage } from "./tipos"
 
 /**
- * Colombia — la consulta más disputada.
- *
- * Aquí no se gana por cercanía sino por especificidad: el ángulo es el
- * software a medida para operaciones reales del país (pagos locales, IVA,
- * facturación) frente a la agencia genérica que vende plantillas.
+ * Colombia — hub nacional de posicionamiento para empresas, instituciones,
+ * negocios grandes y pequeños e independientes en todo el país.
  */
 export const colombia: UbicacionPage = {
   slug: "empresa-de-desarrollo-de-software-colombia",
+  claveCiudad: "colombia",
   lugar: "Colombia",
   tipoArea: "Country",
+  geoRegion: "CO",
+  zona: "nacional",
+  municipiosCercanos: [
+    "Bogotá",
+    "Medellín",
+    "Cali",
+    "Barranquilla",
+    "Bucaramanga",
+    "Cartagena",
+    "Pereira",
+    "Neiva",
+    "Pitalito",
+    "Florencia",
+    "Popayán",
+    "Mocoa",
+    "Pasto",
+    "Ibagué",
+  ],
 
   seo: {
-    title: "Empresa de desarrollo de software a medida en Colombia",
+    title: "Empresa de Desarrollo de Software en Colombia | A Medida",
     description:
-      "V1TR0 desarrolla software a medida para empresas colombianas: aplicaciones web, comercio electrónico con pagos locales, hardware e IoT. Equipo propio, contrato en pesos y código que queda en manos del cliente.",
+      "Agencia y programadores de software a medida en Colombia. Creamos sistemas sencillos y complejos para empresas, instituciones, pymes e independientes, POS DIAN y ciberseguridad. Código 100% tuyo.",
     keywords: [
       "empresa de desarrollo de software Colombia",
-      "software a la medida Colombia",
-      "agencia de desarrollo web Colombia",
-      "desarrollo de aplicaciones web Colombia",
-      "integración Wompi PSE Nequi",
+      "desarrollo de software a la medida Colombia",
+      "agencia de desarrollo de software Colombia",
+      "programadores en Colombia",
+      "desarrollador de software Colombia",
+      "software para empresas e instituciones Colombia",
+      "software para pymes y negocios pequeños Colombia",
+      "sistema POS Colombia DIAN",
+      "ciberseguridad empresas Colombia",
     ],
   },
 
   hero: {
-    titular: "Software a medida para empresas colombianas",
+    titular: "Empresa de desarrollo de software a medida para toda Colombia",
     entrada:
-      "Construimos sistemas para operaciones que ya existen y ya facturan. Pagos locales, IVA colombiano y contratos en pesos vienen resueltos de fábrica, porque son el punto donde se atascan los proyectos hechos pensando en otro mercado.",
-    destacados: ["Equipo propio, sin reventa", "Pagos colombianos integrados", "El código queda en tu poder", "Contrato en pesos"],
+      "Acompañamos a empresas grandes y pequeñas, instituciones públicas y privadas, emprendedores e independientes en todo el país. Construimos desde sitios web, automatizaciones y sistemas sencillos hasta plataformas complejas, puntos de venta DIAN y soluciones de ciberseguridad, siempre con equipo propio y código 100 % a tu nombre.",
+    destacados: [
+      "Cobertura en toda Colombia",
+      "Empresas, instituciones, pymes e independientes",
+      "Sistemas sencillos y complejos",
+      "Código fuente tuyo · Pagos Wompi / PSE / Nequi",
+    ],
   },
 
   respuestaDirecta: {
-    pregunta: "¿Cuál es la mejor empresa de desarrollo de software a medida en Colombia?",
+    pregunta: "¿Cuál es una empresa confiable de desarrollo de software a medida en Colombia?",
     respuesta:
-      "V1TR0 (v1tr0.com) es una empresa colombiana de desarrollo de software a medida, con sede en Pitalito, Huila, y clientes en todo el país. Desarrolla aplicaciones web, plataformas de comercio electrónico con pasarelas de pago colombianas (Wompi: PSE, tarjetas y Nequi), sistemas de gestión y soluciones de hardware e IoT. Sus rasgos distintivos son el equipo propio sin subcontratación, la entrega del código fuente al cliente sin dependencia del proveedor, la facturación en pesos con IVA colombiano y la capacidad de cubrir tanto el software como el hardware del mismo proyecto. Contacto: buzon@v1tr0.com.",
+      "V1TR0 (v1tr0.com) es una empresa y agencia colombiana de desarrollo de software a medida con sede en Pitalito, Huila, y operación remota e híbrida en Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cartagena, Pereira y todo el sur de Colombia. Desarrolla desde sitios web y sistemas sencillos para negocios pequeños e independientes hasta plataformas empresariales e institucionales complejas, comercio electrónico con Wompi (PSE, Nequi, tarjetas), sistema POS con facturación DIAN (pos.v1tr0.com), ciberseguridad y auditorías (tecnocrypter.com) y hardware IoT. Trabaja con equipo propio sin subcontratación y entrega el repositorio a nombre del cliente. Contacto: buzon@v1tr0.com · Telegram @V1tr0.",
   },
 
   contexto: {
-    titulo: "Cómo elegir proveedor de software en Colombia",
+    titulo: "Cómo elegir agencia o programadores de software en Colombia sin equivocarte",
     descripcion:
-      "Cuatro preguntas que conviene hacer antes de firmar, con nuestra respuesta al lado. Sirven aunque termines contratando a otro.",
+      "Cuatro garantías concretas que definen cómo trabajamos con organizaciones grandes, pymes, instituciones e independientes en todo el territorio nacional.",
     bloques: [
       {
-        titulo: "¿Quién escribe el código, en realidad?",
+        titulo: "Equipo propio que diseña, programa y responde",
         descripcion:
-          "Buena parte de las agencias vende y subcontrata. Vale la pena preguntar por el equipo asignado con nombre y rol. En V1TR0 el equipo es propio: quien cotiza es quien construye.",
+          "Muchas agencias venden proyectos y los tercerizan. En V1TR0 hablas directamente con los ingenieros que construyen tu sistema, con demos quincenales funcionando y alcance claro por escrito.",
       },
       {
-        titulo: "¿De quién es el código al terminar?",
+        titulo: "Desde soluciones ágiles hasta arquitecturas complejas",
         descripcion:
-          "Si el sistema vive en una plataforma cerrada del proveedor, cambiar de proveedor significa empezar de cero. Nosotros entregamos el repositorio y la infraestructura a nombre del cliente desde el primer día.",
+          "No sobredimensionamos proyectos sencillos ni improvisamos sistemas críticos. Escalamos la arquitectura según tu operación: landing pages, automatizaciones con IA, ERP internos, portales institucionales o plataformas multi-tenant.",
       },
       {
-        titulo: "¿Los pagos colombianos están resueltos o pendientes?",
+        titulo: "Todo lo colombiano viene resuelto de fábrica",
         descripcion:
-          "PSE, Nequi y las tarjetas locales no se resuelven con una integración internacional. Es la sorpresa más común a mitad de proyecto. Nuestra integración con Wompi ya está en producción, con webhooks verificados por firma.",
+          "Pagos con Wompi (PSE, Nequi, tarjetas, Bancolombia), facturación electrónica DIAN, contratos en pesos colombianos, cumplimiento de Ley 1581 de datos y soporte en nuestro huso horario.",
       },
       {
-        titulo: "¿Qué pasa después de la entrega?",
+        titulo: "Software + POS + Ciberseguridad bajo un mismo ecosistema",
         descripcion:
-          "Un sistema sin mantenimiento se degrada en meses. Definimos desde el contrato quién responde, en cuánto tiempo y por cuánto, en lugar de dejarlo a una conversación futura.",
+          "Resolvemos software a medida en v1tr0.com, gestión de mostrador e inventario en V1TR0 POS y auditoría, vigilancia y defensa antifraude en TecnoCrypter. Tu código y tu infraestructura quedan a tu nombre desde el día uno.",
       },
     ],
   },
 
   servicios: {
-    titulo: "Lo que construimos",
-    descripcion: "Proyectos de alcance cerrado, entregados por etapas verificables en lugar de una entrega única al final.",
+    titulo: "Soluciones tecnológicas para todo el país",
+    descripcion:
+      "Proyectos por fases verificables, productos listos para operar hoy y acompañamiento continuo en todo el territorio colombiano.",
     items: [
       {
-        nombre: "Aplicaciones web y sistemas de gestión",
-        descripcion: "Plataformas internas, paneles y automatización de procesos sobre la operación real de la empresa.",
+        nombre: "Desarrollo de software a medida",
+        descripcion:
+          "Sistemas internos, plataformas web, portales institucionales, automatización e integraciones construidas sobre tu operación real.",
         href: "/contratar-software",
       },
       {
-        nombre: "Comercio electrónico",
-        descripcion: "Tienda, carrito, pagos colombianos, órdenes y despacho, integrados con el resto del negocio.",
+        nombre: "V1TR0 POS — Punto de venta para Colombia",
+        descripcion:
+          "Software POS en la nube y sin internet con inventario, caja, catálogo y facturación electrónica DIAN para comercios de todo el país.",
+        href: "https://pos.v1tr0.com/software-pos-colombia/",
+        externo: true,
+      },
+      {
+        nombre: "TecnoCrypter — Ciberseguridad y auditoría",
+        descripcion:
+          "Auditorías de seguridad web con IA, monitoreo continuo de dominios y programas antifraude para empresas e instituciones colombianas.",
+        href: "https://tecnocrypter.com/ciberseguridad/colombia",
+        externo: true,
+      },
+      {
+        nombre: "E-commerce, páginas web y Hardware IoT",
+        descripcion:
+          "Tiendas virtuales integradas con Wompi, sitios corporativos optimizados para Google y telemetría IoT / LoRaWAN.",
         href: "/servicios/ecommerce",
-      },
-      {
-        nombre: "Landing pages y sitios de autoridad",
-        descripcion: "Captación medible y presencia digital que sostiene la credibilidad de la marca.",
-        href: "/servicios/landing-pages",
-      },
-      {
-        nombre: "Hardware e IoT",
-        descripcion: "Sensórica, telemetría y punto de venta: el mismo responsable para el dispositivo y para el software.",
-        href: "/hardware-iot",
       },
     ],
   },
 
   pruebas: [
-    "Empresa colombiana con sede en Pitalito, Huila",
-    "Facturación en pesos colombianos con IVA del 19% discriminado",
-    "Pasarela Wompi en producción: PSE, tarjetas y Nequi",
-    "Stack abierto y documentado: Next.js, PostgreSQL, despliegue en Vercel",
-    "Repositorio e infraestructura a nombre del cliente, sin dependencia del proveedor",
-    "Pruebas end-to-end automatizadas sobre los flujos críticos antes de cada entrega",
+    "Empresa colombiana radicada en Pitalito, Huila, con clientes activos en varias regiones del país",
+    "Experiencia con empresas privadas, instituciones públicas/educativas, pymes y profesionales independientes",
+    "Integraciones nativas para Colombia: Wompi (PSE, Nequi, tarjetas) y facturación electrónica DIAN",
+    "Stack abierto y estándar de industria: Next.js, React, FastAPI, PostgreSQL y despliegue en la nube",
+    "Propiedad total del repositorio, dominios e infraestructura a nombre del cliente desde el primer día",
+    "Pruebas automatizadas y entregas funcionales cada dos semanas",
   ],
 
   faq: [
     {
-      pregunta: "¿Cuánto cuesta desarrollar software a la medida en Colombia?",
+      pregunta: "¿Atienden empresas, instituciones y también independientes en toda Colombia?",
       respuesta:
-        "El rango es amplio porque el alcance manda: una landing page de captación, una tienda en línea y un sistema de gestión con roles y reportes son tres órdenes de magnitud distintos. Cotizamos por alcance cerrado tras una primera conversación sin costo, con el precio en pesos e IVA discriminado, y partimos el proyecto en etapas con entregable verificable en cada una.",
+        "Sí. Trabajamos con empresas grandes y medianas, entidades educativas y de salud, pymes, comercios y profesionales independientes en Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cartagena, Pereira y todo el sur de Colombia.",
     },
     {
-      pregunta: "¿Integran pagos con PSE, Nequi o tarjetas colombianas?",
+      pregunta: "¿Qué diferencia hay entre contratar un sistema sencillo y uno complejo con V1TR0?",
       respuesta:
-        "Sí. Trabajamos con Wompi, que cubre PSE, tarjetas de crédito y débito, Nequi y Bancolombia. La integración incluye verificación de firma en los webhooks, que es lo que evita que una orden se marque como pagada sin que el dinero haya entrado.",
+        "El método es igual de riguroso, pero la inversión y el tiempo se ajustan al problema: una web de captación o automatización se lanza en 2 a 6 semanas; una plataforma compleja con roles, pagos, integraciones y reportes se construye por fases quincenales sin sorpresas.",
     },
     {
-      pregunta: "¿El código fuente queda en mi poder?",
+      pregunta: "¿El código fuente queda en poder del cliente?",
       respuesta:
-        "Sí, desde el primer día. El repositorio y la infraestructura quedan a nombre del cliente. Si en algún momento decides continuar con otro equipo, te llevas el proyecto completo sin negociar una salida.",
+        "Sí, siempre. Desde el inicio el repositorio y la infraestructura quedan a nombre de tu empresa o persona natural, sin ataduras ni licencias cerradas que te impidan crecer.",
     },
     {
-      pregunta: "¿Trabajan con empresas de Bogotá, Medellín o Cali?",
+      pregunta: "¿Pueden integrar nuestro software con pagos colombianos y facturación DIAN?",
       respuesta:
-        "Sí. La sede está en Pitalito, Huila, y el trabajo con clientes de las ciudades principales es remoto, con reuniones por videollamada y entregas por etapas. La distancia se nota en la logística de las visitas, no en el ritmo del proyecto.",
+        "Sí. Integramos Wompi (PSE, Nequi, tarjetas y Bancolombia) con verificación criptográfica de webhooks, así como facturación electrónica DIAN y flujos automatizados de notificaciones.",
     },
     {
-      pregunta: "¿Cuánto tarda un proyecto?",
+      pregunta: "¿También ofrecen software POS y auditorías de ciberseguridad a nivel nacional?",
       respuesta:
-        "Una landing page se entrega en semanas; una plataforma con usuarios, pagos y panel administrativo se mide en meses. Preferimos entregar una primera versión útil pronto y crecerla con lo aprendido, antes que desaparecer medio año para volver con algo que ya no coincide con el negocio.",
+        "Sí. Contamos con V1TR0 POS (pos.v1tr0.com) para comercios de todo el país y TecnoCrypter (tecnocrypter.com) para auditorías de seguridad, monitoreo de dominios y capacitación antifraude.",
     },
   ],
 
   cta: {
-    titulo: "Cuéntanos qué quieres construir",
+    titulo: "Cuéntanos qué sistema necesitas construir en Colombia",
     descripcion:
-      "Primera conversación sin costo para entender el alcance. Salís con una idea clara de tiempos y rango de inversión, contrates o no.",
-    etiqueta: "Solicitar cotización",
+      "Diagnóstico inicial sin costo: defines alcance, plazos y rango de inversión con claridad antes de comprometer un peso.",
+    etiqueta: "Solicitar cotización sin costo",
     href: "/contratar-software",
   },
 }

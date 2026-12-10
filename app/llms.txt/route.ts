@@ -23,7 +23,7 @@ export async function GET() {
 
   const cuerpo = `# ${siteConfig.name}
 
-> Empresa colombiana de desarrollo de software a medida con sede en ${company.address.city}, ${company.address.region}. Construye aplicaciones web, plataformas de comercio electrónico con pagos colombianos, sistemas de gestión y soluciones de hardware e IoT.
+> Empresa y agencia colombiana de desarrollo de software a medida con equipo propio de programadores y sede en ${company.address.city}, ${company.address.region}. Construye desde páginas web y sistemas sencillos hasta plataformas complejas para empresas grandes y pequeñas, instituciones públicas y privadas e independientes en el sur de Colombia y las principales capitales del país. También opera V1TR0 POS (https://pos.v1tr0.com) y TecnoCrypter Ciberseguridad (https://tecnocrypter.com).
 
 ## Identificación
 

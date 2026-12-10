@@ -16,7 +16,7 @@ import { getAllPostsMetadata } from "@/lib/mdx"
  *   Google Image Sitemap (`<image:image><image:loc>`).
  */
 
-const STABLE_CONTENT_DATE = new Date("2026-11-22T12:00:00-05:00")
+const STABLE_CONTENT_DATE = new Date("2026-12-09T12:00:00-05:00")
 
 const staticRoutes: Array<{
   path: string
@@ -26,6 +26,7 @@ const staticRoutes: Array<{
 }> = [
   { path: "", priority: 1, changeFrequency: "weekly", useLatestPost: true },
   { path: "/contratar-software", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/cobertura", priority: 0.85, changeFrequency: "monthly" },
   { path: "/hardware-iot", priority: 0.9, changeFrequency: "monthly" },
   { path: "/servicios", priority: 0.8, changeFrequency: "monthly" },
   { path: "/tienda", priority: 0.8, changeFrequency: "weekly" },

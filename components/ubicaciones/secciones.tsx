@@ -106,22 +106,76 @@ export function ServiciosSection({ page }: { page: UbicacionPage }) {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-textMuted md:text-base">{page.servicios.descripcion}</p>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {page.servicios.items.map((item) => (
-          <Link
-            key={item.nombre}
-            href={item.href}
-            className="shop-panel group flex flex-col p-6 transition-colors hover:border-[#08A696]/50 md:p-7 dark:hover:border-[#26FFDF]/40"
-          >
-            <h3 className="flex items-center gap-2 text-base font-semibold leading-snug text-textPrimary">
-              {item.nombre}
-              <ChevronRight
-                className={`h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${accentText}`}
-                aria-hidden="true"
-              />
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-textMuted">{item.descripcion}</p>
+        {page.servicios.items.map((item) =>
+          item.externo ? (
+            <a
+              key={item.nombre}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shop-panel group flex flex-col p-6 transition-colors hover:border-[#08A696]/50 md:p-7 dark:hover:border-[#26FFDF]/40"
+            >
+              <h3 className="flex items-center gap-2 text-base font-semibold leading-snug text-textPrimary">
+                {item.nombre}
+                <ChevronRight
+                  className={`h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${accentText}`}
+                  aria-hidden="true"
+                />
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-textMuted">{item.descripcion}</p>
+            </a>
+          ) : (
+            <Link
+              key={item.nombre}
+              href={item.href}
+              className="shop-panel group flex flex-col p-6 transition-colors hover:border-[#08A696]/50 md:p-7 dark:hover:border-[#26FFDF]/40"
+            >
+              <h3 className="flex items-center gap-2 text-base font-semibold leading-snug text-textPrimary">
+                {item.nombre}
+                <ChevronRight
+                  className={`h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${accentText}`}
+                  aria-hidden="true"
+                />
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-textMuted">{item.descripcion}</p>
+            </Link>
+          ),
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function MunicipiosCercanosSection({ page }: { page: UbicacionPage }) {
+  if (!page.municipiosCercanos || page.municipiosCercanos.length === 0) return null
+
+  return (
+    <section className="mx-auto w-full max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
+      <div className="shop-panel p-7 md:p-9">
+        <Eyebrow>Cobertura municipal y entorno</Eyebrow>
+        <h2 className="mt-3 text-xl font-bold leading-snug text-textPrimary md:text-2xl">
+          Municipios y zonas atendidas desde {page.lugar}
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-textMuted">
+          Atendemos empresas, instituciones, negocios grandes y pequeños e independientes en {page.lugar} y su área de influencia:
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {page.municipiosCercanos.map((municipio) => (
+            <li
+              key={municipio}
+              className="rounded-full border border-[#08A696]/25 bg-[#08A696]/5 px-3.5 py-1.5 text-xs font-medium text-textPrimary dark:border-[#26FFDF]/20 dark:bg-[#26FFDF]/5"
+            >
+              {municipio}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-textMuted">
+          ¿Tu operación está en otra ciudad del sur de Colombia o del país?{" "}
+          <Link href="/cobertura" className={`font-semibold underline-offset-4 hover:underline ${accentText}`}>
+            Consulta todas las plazas de cobertura en Colombia
           </Link>
-        ))}
+          .
+        </p>
       </div>
     </section>
   )
