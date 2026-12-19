@@ -1,0 +1,16 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/ubicacion.tsx"
+import * as mod from "@/views/(marketing)/[ubicacion]/page"
+import { ubicacionPages } from "@/lib/data/ubicaciones"
+
+export function getStaticPaths() {
+  return ubicacionPages.map((p) => ({ params: { ubicacion: p.slug } }))
+}
+
+const { ubicacion } = Astro.params
+const meta = await (mod as any).generateMetadata({ params: Promise.resolve({ ubicacion }) })
+---
+<Base meta={meta} path={`/${ubicacion}`}>
+  <Island client:load path={`/${ubicacion}`} pageProps={{ params: { ubicacion } }} />
+</Base>

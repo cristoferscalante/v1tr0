@@ -1,0 +1,42 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "next/link": [
+        "./shims/next-link.tsx"
+      ],
+      "next/image": [
+        "./shims/next-image.tsx"
+      ],
+      "next/navigation": [
+        "./shims/next-navigation.tsx"
+      ],
+      "next/dynamic": [
+        "./shims/next-dynamic.tsx"
+      ],
+      "next-auth/react": [
+        "./shims/next-auth-react.tsx"
+      ],
+      "next": [
+        "./shims/next.ts"
+      ]
+    },
+    "noImplicitAny": false,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".astro/types.d.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

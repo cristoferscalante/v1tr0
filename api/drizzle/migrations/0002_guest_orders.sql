@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ALTER COLUMN "profile_id" DROP NOT NULL;

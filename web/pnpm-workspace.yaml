@@ -1,0 +1,10 @@
+packages:
+  - "."
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  msgpackr-extract: false
+
+publicHoistPattern:
+  - tailwindcss

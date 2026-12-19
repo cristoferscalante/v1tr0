@@ -1,0 +1,20 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/blog-post.tsx"
+import * as mod from "@/views/(marketing)/blog/[slug]/page"
+import { getAllPostSlugs, getPostBySlug } from "@/lib/mdx"
+
+export async function getStaticPaths() {
+  const slugs = await getAllPostSlugs()
+  return Promise.all(
+    slugs.map(async ({ slug }) => ({ params: { slug }, props: { post: await getPostBySlug(slug) } })),
+  )
+}
+
+const { slug } = Astro.params
+const { post } = Astro.props
+const meta = await (mod as any).generateMetadata({ params: Promise.resolve({ slug }) })
+---
+<Base meta={meta} path={`/blog/${slug}`}>
+  <Island client:load path={`/blog/${slug}`} pageProps={{ post }} />
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/blog.tsx"
+import * as mod from "@/views/(marketing)/blog/page"
+import { getAllPostsMetadata } from "@/lib/mdx"
+
+const posts = await getAllPostsMetadata()
+---
+<Base meta={mod.metadata} path="/blog">
+  <Island client:load path="/blog" pageProps={{ posts }} />
+</Base>

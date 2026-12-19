@@ -1,0 +1,22 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/tienda-slug.tsx"
+import * as meta from "@/views/(marketing)/tienda/layout"
+import { detailedProducts } from "@/lib/data/mockProducts"
+
+// Productos conocidos en el build + "_" como cascarón para los que solo existen en la base de datos
+// (Nginx reescribe /tienda/<slug-desconocido> a /tienda/_ y la isla lee el slug real de la URL).
+export function getStaticPaths() {
+  const PACKAGES = ["sistema-pos-gestion-negocio", "hardware-v1tr0-pro", "sistemas-comunicacion-iot"]
+  const slugs = new Set<string>(["_", ...PACKAGES, ...detailedProducts.map((p) => p.slug)])
+  return [...slugs].map((slug) => ({ params: { slug } }))
+}
+
+const { slug } = Astro.params
+const isShell = slug === "_"
+---
+<Base meta={{ ...meta.metadata, title: isShell ? "Producto" : meta.metadata.title }} path={isShell ? "/tienda" : `/tienda/${slug}`} noindex={isShell}>
+  {isShell
+    ? <Island client:only="react" path="/tienda/_" />
+    : <Island client:load path={`/tienda/${slug}`} pageProps={{ params: { slug } }} />}
+</Base>

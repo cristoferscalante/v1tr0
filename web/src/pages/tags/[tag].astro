@@ -1,0 +1,30 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/tag.tsx"
+import * as mod from "@/views/(marketing)/tags/[tag]/page"
+import { getAllPosts } from "@/lib/mdx"
+import { slugify } from "@/lib/utils/slugify"
+
+// Las etiquetas del blog traen espacios, tildes y hasta "/" (CI/CD): la URL usa el slug.
+export async function getStaticPaths() {
+  const posts = await getAllPosts()
+  const byTag = new Map<string, { label: string; posts: typeof posts }>()
+  for (const post of posts) {
+    for (const label of post.meta.tags ?? []) {
+      const key = slugify(label)
+      if (!key) continue
+      const entry = byTag.get(key) ?? { label, posts: [] }
+      if (!entry.posts.includes(post)) entry.posts.push(post)
+      byTag.set(key, entry)
+    }
+  }
+  return [...byTag.entries()].map(([tag, { label, posts }]) => ({ params: { tag }, props: { label, posts } }))
+}
+
+const { tag } = Astro.params
+const { label, posts } = Astro.props
+const meta = await (mod as any).generateMetadata({ params: Promise.resolve({ tag: label }) })
+---
+<Base meta={{ ...meta, alternates: { canonical: `/tags/${tag}` } }} path={`/tags/${tag}`}>
+  <Island client:load path={`/tags/${tag}`} pageProps={{ tag: label, posts }} />
+</Base>

@@ -1,0 +1,90 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "../../styles/globals.css";
+import { siteConfig } from "@/config/site";
+import { siteGraph } from "@/lib/seo/site-graph";
+
+/** Subconjunto de `Metadata` de Next: lo que las páginas ya exportan. */
+interface Props {
+  meta?: Record<string, any>;
+  /** Ruta canónica por defecto cuando la página no declara `alternates.canonical`. */
+  path?: string;
+  noindex?: boolean;
+  jsonLd?: boolean;
+}
+
+const { meta = {}, path = "/", noindex = false, jsonLd = true } = Astro.props;
+
+const DEFAULT_TITLE = "V1TR0 | Desarrollo de Software en Pitalito y Colombia — A Medida";
+const DEFAULT_DESC =
+  "Empresa y agencia de desarrollo de software en Pitalito, Huila y toda Colombia. Programadores para empresas, instituciones, pymes e independientes. Sistemas sencillos o complejos, POS y seguridad. Cotiza sin costo.";
+
+const rawTitle = meta.title;
+const title =
+  typeof rawTitle === "string"
+    ? `${rawTitle} | V1TR0`
+    : rawTitle?.absolute ?? rawTitle?.default ?? DEFAULT_TITLE;
+const description = meta.description ?? DEFAULT_DESC;
+const canonicalRaw = meta.alternates?.canonical ?? path;
+const canonical = canonicalRaw.startsWith("http") ? canonicalRaw : new URL(canonicalRaw, siteConfig.url).toString();
+const og = meta.openGraph ?? {};
+const tw = meta.twitter ?? {};
+const ogImages = (og.images ?? []).map((i: any) => (typeof i === "string" ? { url: i } : i));
+const other = meta.other ?? {};
+const keywords = Array.isArray(meta.keywords) ? meta.keywords.join(", ") : meta.keywords ?? siteConfig.metadata.keywords.join(", ");
+---
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#020a0c" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="application-name" content={siteConfig.name} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
+    />
+    <link rel="alternate" type="application/rss+xml" href={`${siteConfig.url}/blog/feed.xml`} />
+
+    <meta property="og:type" content={og.type ?? "website"} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:url" content={og.url ?? canonical} />
+    <meta property="og:title" content={og.title ?? title} />
+    <meta property="og:description" content={og.description ?? description} />
+    {ogImages.map((i: any) => <meta property="og:image" content={i.url.startsWith("http") ? i.url : new URL(i.url, siteConfig.url).toString()} />)}
+    {og.publishedTime && <meta property="article:published_time" content={og.publishedTime} />}
+
+    <meta name="twitter:card" content={tw.card ?? "summary_large_image"} />
+    <meta name="twitter:site" content={siteConfig.seo.twitter.site} />
+    <meta name="twitter:title" content={tw.title ?? og.title ?? title} />
+    <meta name="twitter:description" content={tw.description ?? og.description ?? description} />
+    {Object.entries(other).map(([k, v]) => <meta name={k} content={String(v)} />)}
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-bricolage-grotesque: "Bricolage Grotesque Variable";
+    --font-jetbrains-mono: "JetBrains Mono";
+  }
+</style>

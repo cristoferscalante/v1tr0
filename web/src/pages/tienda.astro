@@ -1,0 +1,11 @@
+---
+// GENERADO por scripts/gen-pages.mjs — no editar a mano.
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/tienda.tsx"
+import * as metaMod from "@/views/(marketing)/tienda/layout"
+
+const meta = (metaMod as { metadata?: Record<string, unknown> }).metadata ?? {}
+---
+<Base meta={meta} path="/tienda">
+  <Island client:load path="/tienda" />
+</Base>

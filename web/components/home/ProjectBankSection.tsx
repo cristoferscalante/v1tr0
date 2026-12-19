@@ -1,0 +1,316 @@
+"use client"
+
+import React, { useState, useRef } from 'react'
+import { motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, ExternalLink, Github, Code, Database, Zap } from 'lucide-react'
+import useSnapAnimations from '@/hooks/use-snap-animations'
+import { projectsData } from '@/data/projects'
+import Image from 'next/image'
+import { accentText, sectionTitle, surface, surfaceInner, surfaceInnerActive, surfaceInteractive } from '@/components/home/shared/surface'
+
+// Categorías con iconos
+const categories = [
+  { name: "Desarrollo de Software", icon: Code },
+  { name: "Sistemas de Información", icon: Database },
+  { name: "Automatización de Tareas", icon: Zap }
+]
+
+const PROJECTS_PER_PAGE = 6 // Grid 3x2
+
+// Variantes de animación
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1
+    }
+  }
+}
+
+const itemVariants = {
+  hidden: { 
+    opacity: 0, 
+    y: 30
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5
+    }
+  }
+}
+
+export default function ProjectBankSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [activeCategoriesTags, setActiveCategoriesTags] = useState<string[]>([])
+  const [currentPage, setCurrentPage] = useState(1)
+
+  // Configurar animaciones de entrada para esta sección
+  useSnapAnimations({
+    sections: ['.project-bank-section'],
+    duration: 0.8,
+    enableCircularNavigation: false,
+    singleAnimation: true,
+    onSnapComplete: () => {
+      // Animation completed
+    }
+  })
+
+  // Toggle category tag
+  const toggleCategory = (categoryName: string) => {
+    setActiveCategoriesTags(prev => {
+      if (prev.includes(categoryName)) {
+        return prev.filter(c => c !== categoryName)
+      } else {
+        return [...prev, categoryName]
+      }
+    })
+    setCurrentPage(1)
+  }
+
+  // Filtrar proyectos por categorías activas
+  const filteredProjects = activeCategoriesTags.length === 0 
+    ? projectsData 
+    : projectsData.filter(project => activeCategoriesTags.includes(project.category))
+
+  // Paginación
+  const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE)
+  const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE
+  const endIndex = startIndex + PROJECTS_PER_PAGE
+  const currentProjects = filteredProjects.slice(startIndex, endIndex)
+
+  // Cambiar página
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page)
+  }
+
+  return (
+    <section 
+      ref={sectionRef} 
+      className="project-bank-section relative min-h-[100dvh] w-full flex items-center justify-center py-8 px-4"
+    >
+      <motion.div 
+        className="max-w-6xl mx-auto z-10 flex flex-col items-center w-full scale-90"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+      >
+        {/* Header */}
+        <motion.div
+          className="text-center mb-4"
+          variants={itemVariants}
+        >
+          <h2 className={`${sectionTitle} mb-2`}>
+            Banco de Proyectos
+          </h2>
+        </motion.div>
+
+        {/* Tags de categorías minimalistas */}
+        <motion.div
+          className="flex flex-wrap gap-2.5 justify-center mb-6"
+          variants={itemVariants}
+        >
+          {categories.map((category) => {
+            const Icon = category.icon
+            const isActive = activeCategoriesTags.includes(category.name)
+            
+            return (
+              <motion.button
+                key={category.name}
+                onClick={() => toggleCategory(category.name)}
+                className={`
+                  inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
+                  transition-all duration-300 border
+                  ${isActive
+                    ? 'bg-[#c5ebe7] border-[#08A696]/50 text-accentText dark:bg-[#0d5d5d]/60 dark:border-mint/40 dark:text-mint'
+                    : 'bg-white/50 border-[#08A696]/20 text-accentText dark:bg-black/20 dark:border-[#0d3d3d]/60 dark:text-mint hover:border-[#08A696]/50'
+                  }
+                `}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{category.name}</span>
+              </motion.button>
+            )
+          })}
+        </motion.div>
+
+        {/* Grid de proyectos 3x2 - Estilo CardBanner - Reducido */}
+        <motion.div 
+          key={activeCategoriesTags.join('-')}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 w-full mb-5"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {currentProjects.map((project) => (
+            <motion.div
+              key={project.id}
+              className="relative group w-full"
+              variants={itemVariants}
+            >
+              {/* Card principal - Reducido */}
+              <div
+                className={`relative p-3 flex flex-col min-h-[180px] w-full h-full ${surface} ${surfaceInteractive}`}
+              >
+                {/* Header con categoría y año */}
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-lg bg-[#08A696]/10 text-mint transition-all duration-300 group-hover:bg-[#08A696]/20`}>
+                    {project.subcategory}
+                  </span>
+                  <span className={`text-[10px] text-[#a0a0a0]`}>
+                    {project.year}
+                  </span>
+                </div>
+                
+                {/* Video o Imagen del proyecto - Más pequeño */}
+                <div className="flex-shrink-0 flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-105 overflow-hidden rounded-lg">
+                  <div className={`relative w-full h-24 bg-[#08A696]/10 group-hover:bg-[#08A696]/20 transition-all duration-300`}>
+                    {project.video ? (
+                      <video
+                        src={project.video}
+                        className="w-full h-full object-cover"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className={`text-3xl font-bold text-mint`}>
+                          {project.title.charAt(0)}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                {/* Título - Más pequeño */}
+                <h3 className={`text-mint font-semibold text-sm mb-1.5 transition-all duration-300 transform-gpu line-clamp-1`}>
+                  {project.title}
+                </h3>
+                
+                {/* Descripción - Más pequeña */}
+                <p className={`text-[11px] mb-2 line-clamp-2 flex-1 text-[#a0a0a0]`}>
+                  {project.description}
+                </p>
+                
+                {/* Tecnologías - Más pequeñas */}
+                <div className="flex flex-wrap gap-1 mb-2">
+                  {project.technologies.slice(0, 3).map((tech, i) => (
+                    <span
+                      key={i}
+                      className={`px-1 py-0.5 text-[10px] rounded-md bg-[#08A696]/5 text-mint/80 border border-[#08A696]/10`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.technologies.length > 3 && (
+                    <span className={`px-1 py-0.5 text-[10px] text-[#a0a0a0]`}>
+                      +{project.technologies.length - 3}
+                    </span>
+                  )}
+                </div>
+                
+                {/* Botones de acción - Más pequeños */}
+                <div className="flex gap-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 flex items-center justify-center gap-1 px-3 py-2.5 min-h-[44px] md:px-1.5 md:py-1 md:min-h-0 rounded-lg bg-[#08A696]/10 hover:bg-[#08A696]/20 text-mint transition-all duration-300 text-[10px] font-medium`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <ExternalLink className="w-2.5 h-2.5" />
+                      <span>Ver</span>
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex-1 flex items-center justify-center gap-1 px-3 py-2.5 min-h-[44px] md:px-1.5 md:py-1 md:min-h-0 rounded-lg bg-[#08A696]/10 hover:bg-[#08A696]/20 text-mint transition-all duration-300 text-[10px] font-medium`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Github className="w-2.5 h-2.5" />
+                      <span>Code</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Paginación - Estilo Hero Badge */}
+        {totalPages > 1 && (
+          <motion.div
+            className="flex items-center justify-center gap-1.5 flex-wrap"
+            variants={itemVariants}
+          >
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`relative group inline-flex items-center disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 ${currentPage === 1 ? 'scale-90' : 'hover:scale-95'}`}
+            >
+              <div className={`relative p-1.5 ${surfaceInner} group-hover:border-[#08A696]/50`}>
+                <ChevronLeft className={`w-4 h-4 text-mint`} />
+              </div>
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => handlePageChange(page)}
+                className={`relative group inline-flex items-center ${currentPage === page ? 'scale-100' : 'scale-90 hover:scale-95'} transition-all duration-300`}
+              >
+                <div className={`relative px-3 py-1.5 ${currentPage === page ? surfaceInnerActive : `${surfaceInner} group-hover:border-[#08A696]/50`}`}>
+                  <span className={`text-xs font-semibold ${accentText}`}>
+                    {page}
+                  </span>
+                </div>
+              </button>
+            ))}
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={`relative group inline-flex items-center disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 ${currentPage === totalPages ? 'scale-90' : 'hover:scale-95'}`}
+            >
+              <div className={`relative p-1.5 ${surfaceInner} group-hover:border-[#08A696]/50`}>
+                <ChevronRight className={`w-4 h-4 text-mint`} />
+              </div>
+            </button>
+          </motion.div>
+        )}
+
+        {/* Mensaje si no hay proyectos */}
+        {filteredProjects.length === 0 && (
+          <motion.div 
+            className="text-center py-8"
+            variants={itemVariants}
+          >
+            <p className={`text-base ${'text-[#a0a0a0]'}`}>
+              No hay proyectos disponibles en esta categoría
+            </p>
+          </motion.div>
+        )}
+      </motion.div>
+    </section>
+  )
+}

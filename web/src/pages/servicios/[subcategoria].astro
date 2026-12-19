@@ -1,0 +1,16 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/subcategoria.tsx"
+import * as mod from "@/views/(marketing)/servicios/[subcategoria]/page"
+import { subcategoryPages } from "@/lib/data/servicios"
+
+export function getStaticPaths() {
+  return subcategoryPages.map((p) => ({ params: { subcategoria: p.slug } }))
+}
+
+const { subcategoria } = Astro.params
+const meta = await (mod as any).generateMetadata({ params: Promise.resolve({ subcategoria }) })
+---
+<Base meta={meta} path={`/servicios/${subcategoria}`}>
+  <Island client:load path={`/servicios/${subcategoria}`} pageProps={{ params: { subcategoria } }} />
+</Base>

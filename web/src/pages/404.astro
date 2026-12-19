@@ -1,0 +1,7 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/not-found.tsx"
+---
+<Base meta={{ title: "Página no encontrada" }} path="/404" noindex>
+  <Island client:load path="/404" />
+</Base>

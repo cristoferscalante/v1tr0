@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+*.log
+preview.log
+e2e
+playwright-report
+test-results
+eslint.config.mjs
+playwright.config.ts

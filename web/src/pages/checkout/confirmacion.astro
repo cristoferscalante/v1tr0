@@ -1,0 +1,11 @@
+---
+// GENERADO por scripts/gen-pages.mjs — no editar a mano.
+import Base from "@/src/layouts/Base.astro"
+import Island from "@/src/islands/checkout-confirmacion.tsx"
+import * as metaMod from "@/views/checkout/confirmacion/page"
+
+const meta = (metaMod as { metadata?: Record<string, unknown> }).metadata ?? {}
+---
+<Base meta={meta} path="/checkout/confirmacion" noindex>
+  <Island client:load path="/checkout/confirmacion" />
+</Base>

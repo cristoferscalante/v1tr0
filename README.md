@@ -1,204 +1,88 @@
-# V1TR0 - Plataforma de Gestión de Proyectos y E-Commerce
+# new-v1tr0
 
-Plataforma web completa construida con Next.js 15, TypeScript, Tailwind CSS, Drizzle ORM y Neon (Postgres). Incluye gestión de proyectos, autenticación, dashboard de administración y tienda e-commerce.
+Migración de v1tr0.com fuera de Next.js/Vercel.
 
-## 🚀 Características
+| Pieza | Tecnología | Contenedor |
+|---|---|---|
+| Web pública, tienda y paneles | Astro (estático) + islas React | `web` (Caddy: HTTPS, estáticos, proxy `/api`) |
+| API | Hono + Drizzle + auth propia (Node 24) | `api` |
+| Base de datos | Postgres 17 | `db` |
 
-- ✅ **Autenticación completa** con NextAuth v5 (Google OAuth)
-- ✅ **Dashboard de proyectos** con tareas y equipos
-- ✅ **E-commerce** con carrito y gestión de productos
-- ✅ **Panel de administración** para productos y paquetes
-- ✅ **Sistema de diseño** unificado con variables CSS
-- ✅ **Componentes 3D** con Three.js y React Three Fiber
-- ✅ **Blog** con MDX
-- ✅ **Inteligencia de código** con codebase-memory-mcp
+Se elimina: Next.js, el backend FastAPI/Mongo/Redis (no lo usaba nadie) y toda dependencia de Vercel
+(ISR, Image Optimization, Functions).
 
-## 📊 Estadísticas del Proyecto
-
-```
-📦 Nodos:      3,566 (componentes, funciones, tipos)
-🔗 Relaciones: 5,348 (llamadas, importaciones, dependencias)
-📁 Archivos:   346
-🗣️ Lenguajes:  TypeScript (254), SQL (13), CSS (7), JavaScript (5)
-```
-
-## 🛠️ Stack Tecnológico
-
-- **Framework:** Next.js 15 (App Router)
-- **Lenguaje:** TypeScript
-- **Estilos:** Tailwind CSS + CSS Variables
-- **Base de datos:** Neon (PostgreSQL) con Drizzle ORM
-- **Autenticación:** NextAuth v5 (Google OAuth)
-- **UI Components:** shadcn/ui + Radix UI
-- **3D:** Three.js + React Three Fiber
-- **Animaciones:** Framer Motion
-- **Inteligencia de código:** codebase-memory-mcp
-
-## Getting Started
-
-First, run the development server:
+## Levantar
 
 ```bash
-pnpm dev
+cp .env.example .env     # rellenar WOMPI_*, SMTP_*, SECRETS_ENCRYPTION_KEY, UPLOADTHING_TOKEN
+docker compose up -d --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Local: `SITE_DOMAIN=localhost` → http://localhost
+- Producción (VPS Hostinger): `SITE_DOMAIN=v1tr0.com`; Caddy pide y renueva el certificado solo
+  (el DNS debe apuntar al VPS y los puertos 80/443 estar abiertos).
+- La primera vez la API crea el esquema (`RUN_MIGRATIONS=true`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## 🧠 Inteligencia de Código (codebase-memory-mcp)
-
-Este proyecto usa **codebase-memory-mcp** para mantener un grafo de conocimiento del codebase.
-
-### Beneficios:
-- 🚀 **99% menos tokens** en análisis de código (3.4K vs 412K)
-- 🔍 **Búsquedas instantáneas** de componentes y dependencias
-- 📊 **Visualización 3D** del grafo de arquitectura
-- 🎯 **Análisis de impacto** antes de refactorizar
-- 🧹 **Detección de código muerto**
-
-### Comandos útiles:
+## Traer los datos desde Neon
 
 ```bash
-# Ver arquitectura general
-codebase-memory-mcp cli get_architecture '{"aspects": ["summary", "routes", "clusters"]}'
+# 1. volcado desde Neon (usa la URL de conexión de Neon)
+pg_dump "$NEON_URL" --no-owner --no-privileges -Fc -f v1tr0.dump
 
-# Buscar componentes
-codebase-memory-mcp cli search_graph '{"name_pattern": ".*Product.*"}'
-
-# Trazar dependencias
-codebase-memory-mcp cli trace_path '{"function_name": "CartProvider", "direction": "both"}'
-
-# Visualizar en 3D
-codebase-memory-mcp --ui=true --port=9749
-# Abrir: http://localhost:9749
+# 2. con el stack arriba, restaurar en el contenedor db
+docker compose cp v1tr0.dump db:/tmp/v1tr0.dump
+docker compose exec db pg_restore -U v1tr0 -d v1tr0 --no-owner --clean --if-exists /tmp/v1tr0.dump
+docker compose restart api
 ```
 
-Ver documentación completa en: [`docs/architecture/CODEBASE_MEMORY_MCP.md`](docs/architecture/CODEBASE_MEMORY_MCP.md)
+Si la base ya trae las tablas y nunca pasó por el migrador, la API lo detecta y omite las migraciones.
+Las sesiones existentes siguen valiendo: mismas tablas y mismos nombres de cookie de Auth.js.
+Las sesiones de Vercel/Google no se conservan: la autenticación ahora es propia (correo y contraseña). Los usuarios que venían de Google no tienen contraseña; el administrador la fija con `api/scripts/user-admin.mjs set-password`.
 
-## 📁 Estructura del Proyecto
+## Wompi y Uploadthing
 
-```
-v1tr0-web/
-├── app/                    # Next.js App Router
-│   ├── (admin)/           # Panel de administración
-│   ├── (auth)/            # Autenticación
-│   ├── (dashboard)/       # Dashboard de proyectos
-│   └── (marketing)/       # Landing y tienda
-├── components/            # Componentes React
-│   ├── admin/            # Componentes de admin
-│   ├── auth/             # Componentes de auth
-│   ├── dashboard/        # Componentes de dashboard
-│   ├── global/           # Componentes globales
-│   ├── shop/             # Componentes de tienda
-│   └── ui/               # UI primitives
-├── lib/                   # Utilidades y contextos
-│   ├── context/          # React contexts
-│   ├── data/             # Datos mock
-│   └── db/              # Esquema y cliente Drizzle
-├── styles/               # Estilos globales
-│   └── design-system/    # Sistema de diseño
-├── docs/                 # Documentación
-│   └── architecture/     # Documentación de arquitectura
-└── public/               # Assets estáticos
-```
+- Wompi: el webhook sigue en `/api/webhooks/wompi`.
+- Uploadthing: define `UPLOADTHING_TOKEN`; el router vive en `api/src/lib/uploadthing.ts`.
 
-## 🔧 Configuración
+## Cómo está armado
 
-1. **Variables de entorno:**
+**`web/`** (Astro)
+- `views/` es el código de páginas que venía de Next (`app/`), casi sin tocar. `shims/` reemplaza
+  `next/link`, `next/image`, `next/navigation`, `next/dynamic` y `next-auth/react`, así que los ~200
+  componentes siguen igual.
+- `src/pages/*.astro` e `src/islands/*.tsx` se generan con `node scripts/gen-pages.mjs` (páginas
+  estáticas); las rutas dinámicas están escritas a mano (`blog/[slug]`, `tags/[tag]`, `[ubicacion]`,
+  `servicios/[subcategoria]`, `tienda/[slug]` y los detalles de los paneles).
+- Páginas con sesión (`/admin/*`, `/client-dashboard/*`) usan `client:only`: no se renderizan en el
+  servidor. Las que leían la base de datos directamente ahora piden su JSON a `/api/admin/pages/:name`.
+- Rutas con parámetro resuelto en el navegador (`/tienda/<producto de la BD>`, `/admin/clientes/<id>`,
+  …): Caddy sirve un cascarón `_.html` y la isla lee el parámetro de la URL.
+
+**`api/`** (Hono)
+- Los `route.ts` de Next se montan tal cual (`src/mount.ts`, generado por `scripts/gen-routes.mjs`)
+  con un `next/server` mínimo en `src/shims/`. Auth propia en `api/src/auth.ts` (scrypt + sesiones en la tabla `sessions`, cookie HttpOnly).
+- Límite de peticiones por IP en memoria y tope más estricto en formularios públicos.
+
+## Defensa contra bots
+
+- Caddy responde 403 a Bytespider y otros rastreadores agresivos (`web/Caddyfile`).
+- Todo el sitio público es HTML estático: una URL inventada es un 404 barato, sin renderizado ni caché
+  que escribir (lo que agotó el plan de Vercel).
+- Recomendado: poner Cloudflare (gratis) delante del VPS con "Bot Fight Mode".
+
+## Cosas que cambian respecto a Next
+
+- URLs de etiquetas del blog: `/tags/<slug>` (antes con espacios y tildes; "CI/CD" no era una ruta válida).
+- `<style jsx>` (styled-jsx de Next) pasó a `<style>` global; los estilos ya no se acotan por componente.
+- Las imágenes ya no pasan por el optimizador de Next: hay 30 MB en `web/public/imagenes`;
+  conviene convertirlas a WebP/AVIF (pendiente).
+- La autenticación es propia (correo y contraseña). Ya no hay inicio de sesión con Google. Sin verificación de correo ni recuperación por email (para no depender de SMTP): el administrador restablece contraseñas con `api/scripts/user-admin.mjs`.
+- Se quitó la ruta `/api/test-email`, `/api/clients` (deshabilitada) y `/api/blog` (ahora `/blog-index.json`
+  estático) y el archivo de credenciales demo.
+
+## Desarrollo
 
 ```bash
-cp .env.example .env.local
+cd api && pnpm install && pnpm dev     # :8000, lee api/.env
+cd web && pnpm install && pnpm dev     # :4321, proxy /api → :8000
 ```
-
-Configurar:
-- `DATABASE_URL` — cadena de conexión de Neon
-- `AUTH_SECRET`
-- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`
-- `SECRETS_ENCRYPTION_KEY` — clave AES de la bóveda de credenciales de clientes
-
-2. **Base de datos:**
-
-El esquema vive en `lib/db/schema.ts`. Las migraciones SQL se aplican en orden
-desde `drizzle/migrations/`.
-
-## 🎨 Sistema de Diseño
-
-El proyecto usa un sistema de diseño unificado basado en variables CSS:
-
-- **Colores:** Tema claro/oscuro automático
-- **Tipografía:** Escala modular con Geist
-- **Espaciado:** Sistema de 8px
-- **Animaciones:** Colección reutilizable
-
-Ver: [`docs/architecture/DESIGN_SYSTEM.md`](docs/architecture/DESIGN_SYSTEM.md)
-
-## 🗺️ Rutas Principales
-
-### Marketing
-- `/` - Landing page
-- `/tienda` - Catálogo de productos
-- `/tienda/[slug]` - Detalle de producto
-- `/blog` - Blog
-- `/nosotros` - Sobre nosotros
-
-### Dashboard
-- `/dashboard` - Dashboard principal
-- `/dashboard/projects` - Proyectos
-- `/dashboard/team` - Equipo
-- `/dashboard/messages` - Mensajes
-
-### Admin
-- `/admin` - Panel de administración
-- `/admin/productos` - Gestión de productos
-- `/admin/paquetes` - Gestión de paquetes
-
-### Auth
-- `/login` - Inicio de sesión
-- `/register` - Registro
-
-## 🧪 Testing
-
-```bash
-# Ejecutar tests (próximamente)
-pnpm test
-```
-
-## 📚 Documentación Adicional
-
-- [Plan de Fases](docs/architecture/PLAN_FASES.md) - Roadmap del proyecto
-- [Sistema de 3 Ejes](docs/architecture/SISTEMA_3_EJES.md) - Arquitectura conceptual
-- [Codebase Memory MCP](docs/architecture/CODEBASE_MEMORY_MCP.md) - Guía de inteligencia de código
-
-## 🤝 Contribuir
-
-1. Fork el proyecto
-2. Crea una rama feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto es privado y pertenece a V1TR0.
-
----
-
-**Desarrollado por el equipo V1TR0** 🚀

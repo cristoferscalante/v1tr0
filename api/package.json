@@ -1,0 +1,38 @@
+{
+  "name": "v1tr0-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "gen": "node scripts/gen-routes.mjs",
+    "dev": "pnpm gen && tsx watch --env-file=.env src/index.ts",
+    "build": "pnpm gen && tsup",
+    "start": "node dist/index.js",
+    "typecheck": "pnpm gen && tsc --noEmit",
+    "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.2",
+    "gray-matter": "^4.0.3",
+    "hono": "^5.0.3",
+    "nodemailer": "^9.0.1",
+    "pg": "^8.13.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.1.0",
+    "dotenv": "^17.2.2",
+    "drizzle-kit": "^0.31.10",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  }
+}
